@@ -12,11 +12,85 @@ datasource db {
   provider = "mysql"
 }
 
+model Participant {
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
+  name       String
+  lastName   String
+  scoutsName String
+  email      String
+
+  LevelId            String
+  level              Level                @relation(fields: [LevelId], references: [id])
+  partisipantParents Partisipant_Parent[]
+}
+
+model Partisipant_Parent {
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
+  participantId String
+  parentId      String
+
+  participant Participant @relation(fields: [participantId], references: [id])
+  parent      Parent      @relation(fields: [parentId], references: [id])
+}
+
+model Parent {
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
+  name     String
+  lastName String
+  email    String
+
+  partisipantParents Partisipant_Parent[]
+}
+
+model Leader {
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
+  name       String
+  lastName   String
+  scoutsName String
+  email      String
+
+  LevelId    String
+  level      Level      @relation(fields: [LevelId], references: [id])
+  Activities Activity[]
+}
+
 model Activity {
-  id          String   @id @default(cuid())
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
   name        String
-  description String?
-  date        DateTime @default(now())
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  description String
+  startDate   DateTime
+  endDate     DateTime
+
+  LevelId String
+  level   Level  @relation(fields: [LevelId], references: [id])
+
+  leaderId String
+  leader   Leader @relation(fields: [leaderId], references: [id])
+}
+
+model Level {
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
+
+  name String
+
+  participants Participant[]
+  activities   Activity[]
+  leaders      Leader[]
 }
