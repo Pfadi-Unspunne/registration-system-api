@@ -1,0 +1,17 @@
+-- AlterTable
+ALTER TABLE `Activity` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());
+
+-- AlterTable
+ALTER TABLE `Leader` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());
+
+-- AlterTable
+ALTER TABLE `Level` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());
+
+-- AlterTable
+ALTER TABLE `Parent` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());
+
+-- AlterTable
+ALTER TABLE `Participant` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());
+
+-- AlterTable
+ALTER TABLE `Partisipant_Parent` MODIFY `id` VARCHAR(191) NOT NULL DEFAULT (UUID());

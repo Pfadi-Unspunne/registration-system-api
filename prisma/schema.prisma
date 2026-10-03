@@ -13,9 +13,9 @@ datasource db {
 }
 
 model Participant {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   name       String
   lastName   String
@@ -28,9 +28,9 @@ model Participant {
 }
 
 model Partisipant_Parent {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   participantId String
   parentId      String
@@ -40,9 +40,9 @@ model Partisipant_Parent {
 }
 
 model Parent {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   name     String
   lastName String
@@ -52,9 +52,9 @@ model Parent {
 }
 
 model Leader {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   name       String
   lastName   String
@@ -67,9 +67,9 @@ model Leader {
 }
 
 model Activity {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   name        String
   description String
@@ -84,9 +84,9 @@ model Activity {
 }
 
 model Level {
-  id        String   @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
   name String
 
