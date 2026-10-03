@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { ActivityRepository } from './activity.repository';
-import { Activity } from '../../generated/prisma/browser';
+import type { Prisma } from '../../generated/prisma/client';
 
 @Injectable()
 export class ActivityService {
   constructor(private readonly activityRepository: ActivityRepository) { }
-  async insertActivity(activity: Activity): Promise<void> {
-    await this.activityRepository.insertActivity(activity);
+  async insertActivity(activity: Prisma.ActivityUncheckedCreateInput) {
+    return this.activityRepository.insertActivity(activity);
   }
 }

@@ -3,9 +3,22 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DatabaseModule } from './database/database.module';
 import { ActivityModule } from './activity/activity.module';
+import { ParticipantModule } from './participant/participant.module';
+import { ParentModule } from './parent/parent.module';
+import { LeaderModule } from './leader/leader.module';
+import { LevelModule } from './level/level.module';
+import { ParticipantParentModule } from './participant-parent/participant-parent.module';
 
 @Module({
-  imports: [DatabaseModule, ActivityModule],
+  imports: [
+    DatabaseModule,
+    ActivityModule,
+    ParticipantModule,
+    ParentModule,
+    LeaderModule,
+    LevelModule,
+    ParticipantParentModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
