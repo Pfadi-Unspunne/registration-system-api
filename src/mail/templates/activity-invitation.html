@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neue Aktivität</title>
+  </head>
+  <body style="margin:0;background:#f4f7f5;color:#24332a;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f7f5;padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="background:#176b4d;padding:32px;color:#ffffff;">
+                <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;">Pfadi Unspunne</div>
+                <h1 style="margin:12px 0 0;font-size:30px;line-height:1.2;">Neue Aktivität</h1>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px;">
+                <p style="margin:0 0 8px;color:#68756d;font-size:14px;">Aktivitätsdatum</p>
+                <p style="margin:0 0 28px;font-size:21px;font-weight:bold;">{{ACTIVITY_DATE}}</p>
+                <p style="margin:0 0 28px;font-size:16px;line-height:1.7;">{{INVITE_TEXT}}</p>
+                <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 auto 28px;">
+                  <tr>
+                    <td style="border-radius:8px;background:#e36b2c;">
+                      <a href="{{SIGNED_URL}}" style="display:inline-block;padding:14px 24px;border-radius:8px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;">Hier anmelden</a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:0;color:#68756d;font-size:13px;line-height:1.5;">
+                  Falls der Button nicht funktioniert, kannst du diesen Link kopieren:<br>
+                  <a href="{{SIGNED_URL}}" style="color:#176b4d;word-break:break-all;">{{SIGNED_URL}}</a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 32px;background:#eef3ef;color:#68756d;font-size:12px;text-align:center;">
+                Diese Nachricht wurde automatisch verschickt.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
