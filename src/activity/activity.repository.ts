@@ -11,4 +11,25 @@ export class ActivityRepository {
       data: activity,
     });
   }
+
+  getLevelParticipands(levelId: string) {
+    return this.databaseService.participant.findMany({
+      where: { LevelId: levelId },
+    });
+  }
+
+  async getParticipantParent(participantId: string) {
+    const parents = await this.databaseService.partisipant_Parent.findMany({
+      where: { participantId },
+      select: { parentId: true },
+    });
+
+    const parentIds = parents.map((p) => p.parentId);
+
+    const parent = await this.databaseService.parent.findMany({
+      where: { id: { in: parentIds } },
+    });
+
+    return parent;
+  }
 }

@@ -1,17 +1,18 @@
 info:
-  name: Untitled
+  name: Create Parent
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{base_url}}/activity"
+  url: "{{base_url}}/parent"
   body:
     type: json
     data: |-
       {
-        "name": "First Activity",
-        "description":"describe, describe"
+        "name": "Maria",
+        "lastName": "Muster",
+        "email": "maria.muster@example.com"
       }
   auth: inherit
 

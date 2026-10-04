@@ -7,7 +7,7 @@ import { ParticipantModule } from './participant/participant.module';
 import { ParentModule } from './parent/parent.module';
 import { LeaderModule } from './leader/leader.module';
 import { LevelModule } from './level/level.module';
-import { ParticipantParentModule } from './participant-parent/participant-parent.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -17,7 +17,7 @@ import { ParticipantParentModule } from './participant-parent/participant-parent
     ParentModule,
     LeaderModule,
     LevelModule,
-    ParticipantParentModule,
+    MailModule,
   ],
   controllers: [AppController],
   providers: [AppService],

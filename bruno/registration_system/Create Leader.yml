@@ -1,0 +1,26 @@
+info:
+  name: Create Leader
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/leader"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Jonas",
+        "lastName": "Muster",
+        "scoutsName": "Jonas M.",
+        "email": "jonas.muster@example.com",
+        "LevelId": "00000000-0000-0000-0000-000000000001"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

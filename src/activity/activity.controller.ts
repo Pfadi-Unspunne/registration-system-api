@@ -7,7 +7,7 @@ export class ActivityController {
   constructor(private readonly activityService: ActivityService) { }
 
   @Post()
-  async insertActivity(@Body() activity: Prisma.ActivityUncheckedCreateInput) {
-    return this.activityService.insertActivity(activity);
+  createActivity(@Body() activity: Prisma.ActivityUncheckedCreateInput) {
+    return this.activityService.createActivity(activity);
   }
 }
