@@ -36,3 +36,6 @@ $ npm run dev
 # production mode
 $ npm run start:prod
 ```
+
+## Mailpit
+The mailpit server is running on `localhost:localhost:8025`
