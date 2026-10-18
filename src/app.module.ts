@@ -8,6 +8,7 @@ import { ParentModule } from './parent/parent.module';
 import { LeaderModule } from './leader/leader.module';
 import { LevelModule } from './level/level.module';
 import { MailModule } from './mail/mail.module';
+import { RegistrationLinkModule } from './registration_link/registration_link.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { MailModule } from './mail/mail.module';
     LeaderModule,
     LevelModule,
     MailModule,
+    RegistrationLinkModule,
   ],
   controllers: [AppController],
   providers: [AppService],

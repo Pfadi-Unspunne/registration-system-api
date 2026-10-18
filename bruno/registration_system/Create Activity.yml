@@ -11,7 +11,7 @@ http:
     data: |-
       {
         "name": "Outdoor Skills",
-        "description": "Learn basic outdoor navigation and camp skills",
+        "description": "Neue aktivität blabla",
         "startDate": "2026-10-10T09:00:00.000Z",
         "endDate": "2026-10-10T16:00:00.000Z",
         "LevelId": "11602c4e-bf27-11f1-8aa9-3ebf7117bc55",

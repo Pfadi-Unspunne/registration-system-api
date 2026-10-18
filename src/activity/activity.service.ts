@@ -3,7 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ActivityRepository } from './activity.repository';
 import type { Prisma } from '../../generated/prisma/client';
-import { Parent } from 'generated/prisma/browser';
+import type { Parent } from 'generated/prisma/browser';
 import { MailService } from 'src/mail/mail.service';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class ActivityService {
   constructor(
     private readonly activityRepository: ActivityRepository,
     private mailService: MailService,
-  ) { }
+  ) {}
 
   async createActivity(activity: Prisma.ActivityUncheckedCreateInput) {
     const insertedActivity =
@@ -21,40 +21,68 @@ export class ActivityService {
       insertedActivity.LevelId,
     );
 
-    const parents: Parent[] = [];
+    const parents = new Map<string, Parent>();
+    const participantIdsByParent = new Map<string, string[]>();
+
     for (let i = 0; i < participants.length; i++) {
+      await this.activityRepository.createParticipandActivity(
+        participants[i].id,
+        insertedActivity.id,
+      );
+
       const foundParent = await this.activityRepository.getParticipantParent(
         participants[i].id,
       );
-      foundParent.forEach((parent) => parents.push(parent));
+
+      foundParent.forEach((parent) => {
+        parents.set(parent.id, parent);
+        const participantIds = participantIdsByParent.get(parent.id) ?? [];
+        if (!participantIds.includes(participants[i].id)) {
+          participantIds.push(participants[i].id);
+        }
+        participantIdsByParent.set(parent.id, participantIds);
+      });
     }
 
     const date = this.formatDate(new Date(activity.startDate));
     const inviteText = activity.description;
-    const signedUrl = '{{SIGNED_URL}}';
-    const html = await this.renderInvitationTemplate({
-      ACTIVITY_DATE: date,
-      INVITE_TEXT: inviteText,
-      SIGNED_URL: signedUrl,
-    });
-    const text = [
-      'Neue Aktivität',
-      '',
-      `Datum: ${date}`,
-      '',
-      inviteText,
-      '',
-      `Zum Anmelden hier klicken: ${signedUrl}`,
-    ].join('\n');
 
-    for (let i = 0; i < parents.length; i++) {
+    for (const [parentId, participantIds] of participantIdsByParent) {
+      const registrationLink = await this.generateRegistrationLink(
+        insertedActivity.id,
+        participantIds,
+        parentId,
+      );
+      const registrationUrl = this.buildRegistrationUrl(registrationLink.id);
+      const html = await this.renderInvitationTemplate({
+        ACTIVITY_DATE: date,
+        INVITE_TEXT: inviteText,
+        SIGNED_URL: registrationUrl,
+      });
+      const text = [
+        'Neue Aktivität',
+        '',
+        `Datum: ${date}`,
+        '',
+        inviteText,
+        '',
+        `Zum Anmelden hier klicken: ${registrationUrl}`,
+      ].join('\n');
+
+      const parent = parents.get(parentId);
+      if (!parent) {
+        throw new Error(`Parent ${parentId} was not found`);
+      }
+
       await this.mailService.sendMail(
-        parents[i].email,
+        parent.email,
         process.env['MAIL_SUBJECT'] ?? 'Neue Aktivität',
         html,
         text,
       );
     }
+
+    return insertedActivity;
   }
 
   private async renderInvitationTemplate(
@@ -108,5 +136,27 @@ export class ActivityService {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
+  }
+
+  private buildRegistrationUrl(registrationLinkId: string): string {
+    const baseUrl = process.env['REGISTRATION_BASE_URL'];
+
+    if (!baseUrl) {
+      throw new Error('REGISTRATION_BASE_URL is required');
+    }
+
+    return `${baseUrl.replace(/\/$/, '')}/registration/${encodeURIComponent(registrationLinkId)}`;
+  }
+
+  async generateRegistrationLink(
+    activityId: string,
+    participandIds: string[],
+    parentId: string,
+  ) {
+    return this.activityRepository.createRegistrationLink(
+      participandIds,
+      activityId,
+      parentId,
+    );
   }
 }

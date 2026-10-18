@@ -12,6 +12,34 @@ datasource db {
   provider = "mysql"
 }
 
+model RegistrationLink {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  activityId String
+  activity   Activity @relation(fields: [activityId], references: [id])
+
+  parentId String
+  parent   Parent @relation(fields: [parentId], references: [id])
+
+  registrationLinkParticipands RegistrationLink_Participand[]
+}
+
+model RegistrationLink_Participand {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  registrationLinkId String
+  registrationLink   RegistrationLink @relation(fields: [registrationLinkId], references: [id])
+
+  participandId String
+  participand   Participant @relation(fields: [participandId], references: [id])
+
+  @@unique([registrationLinkId, participandId])
+}
+
 model Participant {
   id        String   @id @default(dbgenerated("(UUID())"))
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
@@ -25,6 +53,9 @@ model Participant {
   LevelId            String
   level              Level                @relation(fields: [LevelId], references: [id])
   partisipantParents Partisipant_Parent[]
+
+  activityParticipants         Activity_Participant[]
+  registrationLinkParticipands RegistrationLink_Participand[]
 }
 
 model Partisipant_Parent {
@@ -49,6 +80,7 @@ model Parent {
   email    String
 
   partisipantParents Partisipant_Parent[]
+  registrationLinks  RegistrationLink[]
 }
 
 model Leader {
@@ -81,6 +113,25 @@ model Activity {
 
   leaderId String
   leader   Leader @relation(fields: [leaderId], references: [id])
+
+  registrationLinks RegistrationLink[]
+
+  activityParticipants Activity_Participant[]
+}
+
+model Activity_Participant {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  participandId String
+  participand   Participant @relation(fields: [participandId], references: [id])
+  activityId    String
+  activity      Activity    @relation(fields: [activityId], references: [id])
+
+  registerd Boolean?
+
+  @@unique([activityId, participandId])
 }
 
 model Level {
