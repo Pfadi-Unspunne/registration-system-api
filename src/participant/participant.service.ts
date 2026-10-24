@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma } from '../../generated/prisma/client';
 import { ParticipantRepository } from './participant.repository';
+import { CreateParticipantPayload } from './participant.payload';
 
 @Injectable()
 export class ParticipantService {
   constructor(private readonly participantRepository: ParticipantRepository) {}
 
-  async insertParticipant(participant: Prisma.ParticipantUncheckedCreateInput) {
-    return this.participantRepository.insertParticipant(participant);
+  async insertParticipant(payload: CreateParticipantPayload) {
+    return this.participantRepository.insertParticipant(payload);
   }
 }

@@ -1,13 +1,16 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { ActivityService } from './activity.service';
-import type { Prisma } from '../../generated/prisma/client';
+import { CreateActivityPayload } from './activity.payload';
+import { ActivityResponse } from './activity.response';
 
 @Controller('activity')
 export class ActivityController {
   constructor(private readonly activityService: ActivityService) { }
 
   @Post()
-  createActivity(@Body() activity: Prisma.ActivityUncheckedCreateInput) {
-    return this.activityService.createActivity(activity);
+  createActivity(
+    @Body() payload: CreateActivityPayload,
+  ): Promise<ActivityResponse> {
+    return this.activityService.createActivity(payload);
   }
 }

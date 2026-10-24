@@ -1,13 +1,16 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import type { Prisma } from '../../generated/prisma/client';
 import { ParentService } from './parent.service';
+import { CreateParentPayload } from './parent.payload';
+import { ParentResponse } from './parent.response';
 
 @Controller('parent')
 export class ParentController {
   constructor(private readonly parentService: ParentService) {}
 
   @Post()
-  async insertParent(@Body() parent: Prisma.ParentUncheckedCreateInput) {
-    return this.parentService.insertParent(parent);
+  async insertParent(
+    @Body() payload: CreateParentPayload,
+  ): Promise<ParentResponse> {
+    return this.parentService.insertParent(payload);
   }
 }

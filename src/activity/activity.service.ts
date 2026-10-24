@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ActivityRepository } from './activity.repository';
-import type { Prisma } from '../../generated/prisma/client';
 import type { Parent } from 'generated/prisma/browser';
 import { MailService } from 'src/mail/mail.service';
 import { RegistrationLinkService } from 'src/registration_link/registration_link.service';
+import { CreateActivityPayload } from './activity.payload';
 
 @Injectable()
 export class ActivityService {
@@ -15,7 +15,7 @@ export class ActivityService {
     private readonly registrationLinkService: RegistrationLinkService,
   ) {}
 
-  async createActivity(activity: Prisma.ActivityUncheckedCreateInput) {
+  async createActivity(activity: CreateActivityPayload) {
     const insertedActivity =
       await this.activityRepository.insertActivity(activity);
 

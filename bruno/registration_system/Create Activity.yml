@@ -14,8 +14,8 @@ http:
         "description": "Neue aktivität blabla",
         "startDate": "2026-10-10T09:00:00.000Z",
         "endDate": "2026-10-10T16:00:00.000Z",
-        "LevelId": "11602c4e-bf27-11f1-8aa9-3ebf7117bc55",
-        "leaderId": "7c4bf6f8-bf27-11f1-8aa9-3ebf7117bc55"
+        "LevelId": "6968f78c-cec3-11f1-b192-ae198bac9b9e",
+        "leaderId": "78b5b824-cec3-11f1-b192-ae198bac9b9e"
       }
   auth: inherit
 

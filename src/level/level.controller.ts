@@ -1,13 +1,16 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import type { Prisma } from '../../generated/prisma/client';
 import { LevelService } from './level.service';
+import { CreateLevelPayload } from './level.payload';
+import { LevelResponse } from './level.response';
 
 @Controller('level')
 export class LevelController {
   constructor(private readonly levelService: LevelService) {}
 
   @Post()
-  async insertLevel(@Body() level: Prisma.LevelUncheckedCreateInput) {
-    return this.levelService.insertLevel(level);
+  async insertLevel(
+    @Body() payload: CreateLevelPayload,
+  ): Promise<LevelResponse> {
+    return this.levelService.insertLevel(payload);
   }
 }

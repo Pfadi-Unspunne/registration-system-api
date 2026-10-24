@@ -3,7 +3,7 @@ import { DatabaseService } from '../database/database.service';
 
 @Injectable()
 export class RegistrationLinkRepository {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(private readonly databaseService: DatabaseService) { }
 
   async createRegistrationLink(parentId: string, activityId: string) {
     return this.databaseService.$transaction(async (transaction) => {
@@ -31,5 +31,23 @@ export class RegistrationLinkRepository {
         },
       });
     });
+  }
+
+  async findByUuid(id: string) {
+    return this.databaseService.registrationLink.findUnique({
+      where: { id },
+    });
+  }
+
+  async findPartisipandsByUuid(id: string) {
+    const registrationLinkParticipands =
+      await this.databaseService.registrationLink_Participand.findMany({
+        where: { registrationLinkId: id },
+        select: { participand: true },
+      });
+
+    return registrationLinkParticipands.map(
+      ({ participand }) => participand,
+    );
   }
 }

@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma } from '../../generated/prisma/client';
 import { ParentRepository } from './parent.repository';
+import { CreateParentPayload } from './parent.payload';
 
 @Injectable()
 export class ParentService {
   constructor(private readonly parentRepository: ParentRepository) {}
 
-  async insertParent(parent: Prisma.ParentUncheckedCreateInput) {
-    return this.parentRepository.insertParent(parent);
+  async insertParent(payload: CreateParentPayload) {
+    return this.parentRepository.insertParent(payload);
   }
 }
