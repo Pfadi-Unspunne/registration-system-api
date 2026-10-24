@@ -5,12 +5,14 @@ import { ActivityRepository } from './activity.repository';
 import type { Prisma } from '../../generated/prisma/client';
 import type { Parent } from 'generated/prisma/browser';
 import { MailService } from 'src/mail/mail.service';
+import { RegistrationLinkService } from 'src/registration_link/registration_link.service';
 
 @Injectable()
 export class ActivityService {
   constructor(
     private readonly activityRepository: ActivityRepository,
     private mailService: MailService,
+    private readonly registrationLinkService: RegistrationLinkService,
   ) {}
 
   async createActivity(activity: Prisma.ActivityUncheckedCreateInput) {
@@ -22,7 +24,6 @@ export class ActivityService {
     );
 
     const parents = new Map<string, Parent>();
-    const participantIdsByParent = new Map<string, string[]>();
 
     for (let i = 0; i < participants.length; i++) {
       await this.activityRepository.createParticipandActivity(
@@ -36,23 +37,18 @@ export class ActivityService {
 
       foundParent.forEach((parent) => {
         parents.set(parent.id, parent);
-        const participantIds = participantIdsByParent.get(parent.id) ?? [];
-        if (!participantIds.includes(participants[i].id)) {
-          participantIds.push(participants[i].id);
-        }
-        participantIdsByParent.set(parent.id, participantIds);
       });
     }
 
     const date = this.formatDate(new Date(activity.startDate));
     const inviteText = activity.description;
 
-    for (const [parentId, participantIds] of participantIdsByParent) {
-      const registrationLink = await this.generateRegistrationLink(
-        insertedActivity.id,
-        participantIds,
-        parentId,
-      );
+    for (const [parentId, parent] of parents) {
+      const registrationLink =
+        await this.registrationLinkService.createRegistrationLink(
+          parentId,
+          insertedActivity.id,
+        );
       const registrationUrl = this.buildRegistrationUrl(registrationLink.id);
       const html = await this.renderInvitationTemplate({
         ACTIVITY_DATE: date,
@@ -68,11 +64,6 @@ export class ActivityService {
         '',
         `Zum Anmelden hier klicken: ${registrationUrl}`,
       ].join('\n');
-
-      const parent = parents.get(parentId);
-      if (!parent) {
-        throw new Error(`Parent ${parentId} was not found`);
-      }
 
       await this.mailService.sendMail(
         parent.email,
@@ -144,19 +135,6 @@ export class ActivityService {
     if (!baseUrl) {
       throw new Error('REGISTRATION_BASE_URL is required');
     }
-
     return `${baseUrl.replace(/\/$/, '')}/registration/${encodeURIComponent(registrationLinkId)}`;
-  }
-
-  async generateRegistrationLink(
-    activityId: string,
-    participandIds: string[],
-    parentId: string,
-  ) {
-    return this.activityRepository.createRegistrationLink(
-      participandIds,
-      activityId,
-      parentId,
-    );
   }
 }
