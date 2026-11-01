@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ParticipantRepository } from './participant.repository';
 import { CreateParticipantPayload } from './participant.payload';
 
@@ -7,6 +7,12 @@ export class ParticipantService {
   constructor(private readonly participantRepository: ParticipantRepository) {}
 
   async insertParticipant(payload: CreateParticipantPayload) {
+    const level = await this.participantRepository.getLevelByUuid(payload.lastName)
+    if (level == null){
+      throw new NotFoundException(
+        `Level with id "${payload.LevelId}" was not found`,
+      );
+    }
     return this.participantRepository.insertParticipant(payload);
   }
 }

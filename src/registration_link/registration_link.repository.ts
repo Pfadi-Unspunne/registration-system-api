@@ -39,6 +39,14 @@ export class RegistrationLinkRepository {
     });
   }
 
+  async findParentByUuid(uuid: string){
+    return this.databaseService.parent.findUnique({where: {id: uuid}})
+  }
+
+  async findActivityByUuid(uuid: string){
+    return this.databaseService.activity.findUnique({where: {id: uuid}})
+  }
+
   async findPartisipandsByUuid(id: string) {
     const registrationLinkParticipands =
       await this.databaseService.registrationLink_Participand.findMany({

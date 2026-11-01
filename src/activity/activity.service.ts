@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ActivityRepository } from './activity.repository';
@@ -13,11 +17,33 @@ export class ActivityService {
     private readonly activityRepository: ActivityRepository,
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
-  ) {}
+  ) { }
 
   async createActivity(activity: CreateActivityPayload) {
-    const insertedActivity =
-      await this.activityRepository.insertActivity(activity);
+    const [level, leader] = await Promise.all([
+      this.activityRepository.findLevelById(activity.LevelId),
+      this.activityRepository.findLeaderById(activity.leaderId),
+    ]);
+
+    if (level == null) {
+      throw new NotFoundException(
+        `Level with id "${activity.LevelId}" was not found`,
+      );
+    }
+
+    if (leader == null) {
+      throw new NotFoundException(
+        `Leader with id "${activity.leaderId}" was not found`,
+      );
+    }
+
+    if (leader.LevelId !== level.id) {
+      throw new BadRequestException(
+        'The selected leader is not assigned to the selected level',
+      );
+    }
+
+    const insertedActivity = await this.activityRepository.insertActivity(activity);
 
     const participants = await this.activityRepository.getLevelParticipands(
       insertedActivity.LevelId,

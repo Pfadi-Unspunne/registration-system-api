@@ -12,6 +12,20 @@ export class ActivityRepository {
     });
   }
 
+  findLevelById(levelId: string) {
+    return this.databaseService.level.findUnique({
+      where: { id: levelId },
+      select: { id: true },
+    });
+  }
+
+  findLeaderById(leaderId: string) {
+    return this.databaseService.leader.findUnique({
+      where: { id: leaderId },
+      select: { id: true, LevelId: true },
+    });
+  }
+
   getLevelParticipands(levelId: string) {
     return this.databaseService.participant.findMany({
       where: { LevelId: levelId },

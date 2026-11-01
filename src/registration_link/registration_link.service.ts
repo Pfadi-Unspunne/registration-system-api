@@ -9,6 +9,22 @@ export class RegistrationLinkService {
   ) {}
 
   async createRegistrationLink(parentId: string, activityId: string) {
+
+    const parent = this.registrationLinkRepository.findParentByUuid(parentId)
+    const activity = this.registrationLinkRepository.findActivityByUuid(parentId)
+
+    if (parent == null){
+      throw new NotFoundException(
+        `Parent with id "${parentId}" was not found`,
+      );
+    }
+
+    if (activity == null){
+      throw new NotFoundException(
+        `Activity with id "${activityId}" was not found`,
+      );
+    }
+
     return this.registrationLinkRepository.createRegistrationLink(
       parentId,
       activityId,
