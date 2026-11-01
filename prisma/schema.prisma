@@ -37,7 +37,7 @@ model RegistrationLink_Participand {
   participandId String
   participand   Participant @relation(fields: [participandId], references: [id])
 
-  registered Boolean @default(false)
+  registered Boolean?
 
   @@unique([registrationLinkId, participandId])
 }

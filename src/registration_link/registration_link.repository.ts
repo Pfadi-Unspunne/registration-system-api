@@ -3,7 +3,7 @@ import { DatabaseService } from '../database/database.service';
 
 @Injectable()
 export class RegistrationLinkRepository {
-  constructor(private readonly databaseService: DatabaseService) { }
+  constructor(private readonly databaseService: DatabaseService) {}
 
   async createRegistrationLink(parentId: string, activityId: string) {
     return this.databaseService.$transaction(async (transaction) => {
@@ -39,23 +39,51 @@ export class RegistrationLinkRepository {
     });
   }
 
-  async findParentByUuid(uuid: string){
-    return this.databaseService.parent.findUnique({where: {id: uuid}})
+  async findParentByUuid(uuid: string) {
+    return this.databaseService.parent.findUnique({ where: { id: uuid } });
   }
 
-  async findActivityByUuid(uuid: string){
-    return this.databaseService.activity.findUnique({where: {id: uuid}})
+  async findActivityByUuid(uuid: string) {
+    return this.databaseService.activity.findUnique({ where: { id: uuid } });
   }
 
-  async findPartisipandsByUuid(id: string) {
+  async findPartisipandsByRegistrationLinkUuid(id: string) {
     const registrationLinkParticipands =
       await this.databaseService.registrationLink_Participand.findMany({
         where: { registrationLinkId: id },
-        select: { participand: true },
+        select: {
+          registered: true,
+          participand: true,
+        },
       });
 
-    return registrationLinkParticipands.map(
-      ({ participand }) => participand,
-    );
+    return registrationLinkParticipands.map(({ participand, registered }) => ({
+      ...participand,
+      registered,
+    }));
+  }
+
+  async findParticipandByUuid(uuid: string) {
+    return this.databaseService.participant.findUnique({ where: { id: uuid } });
+  }
+  async registerParticipand(
+    participandId: string,
+    registrationLinkId: string,
+    register: boolean,
+  ) {
+    return this.databaseService.registrationLink_Participand.update({
+      where: {
+        registrationLinkId_participandId: {
+          registrationLinkId,
+          participandId,
+        },
+      },
+      data: { registered: register },
+      select: {
+        participandId: true,
+        registrationLinkId: true,
+        registered: true,
+      },
+    });
   }
 }

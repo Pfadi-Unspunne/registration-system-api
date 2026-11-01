@@ -1,18 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { RegistrationLinkRepository } from './registration_link.repository';
 import { RegistrationLinkResponse } from './registration_link.response';
-import { ParentResponse } from 'src/parent/parent.response';
 
 @Injectable()
 export class RegistrationLinkService {
   constructor(
     private readonly registrationLinkRepository: RegistrationLinkRepository,
-  ) { }
+  ) {}
 
   async createRegistrationLink(parentId: string, activityId: string) {
-    const parent = this.registrationLinkRepository.findParentByUuid(parentId);
+    const parent =
+      await this.registrationLinkRepository.findParentByUuid(parentId);
     const activity =
-      this.registrationLinkRepository.findActivityByUuid(parentId);
+      await this.registrationLinkRepository.findActivityByUuid(activityId);
 
     if (parent == null) {
       throw new NotFoundException(`Parent with id "${parentId}" was not found`);
@@ -46,8 +46,9 @@ export class RegistrationLinkService {
     );
 
     const participands =
-      await this.registrationLinkRepository.findPartisipandsByUuid(id);
-
+      await this.registrationLinkRepository.findPartisipandsByRegistrationLinkUuid(
+        id,
+      );
 
     if (parent == null || activity == null) {
       throw new NotFoundException(
@@ -59,7 +60,40 @@ export class RegistrationLinkService {
       createdAt: registrationLink.createdAt,
       updatedAt: registrationLink.updatedAt,
       participands: participands,
+      activity: activity,
       parent: parent,
     };
+  }
+
+  async registerParticipand(
+    participandId: string,
+    registrationLinkId: string,
+    register: boolean,
+  ) {
+    const participand =
+      await this.registrationLinkRepository.findParticipandByUuid(
+        participandId,
+      );
+
+    if (participand == null) {
+      throw new NotFoundException(
+        `No Participand with id ${participandId} found`,
+      );
+    }
+
+    const registrationLink =
+      await this.registrationLinkRepository.findByUuid(registrationLinkId);
+
+    if (registrationLink == null) {
+      throw new NotFoundException(
+        `No Registration Link with id ${registrationLinkId} found`,
+      );
+    }
+
+    return this.registrationLinkRepository.registerParticipand(
+      participandId,
+      registrationLinkId,
+      register,
+    );
   }
 }

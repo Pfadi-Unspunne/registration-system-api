@@ -4,11 +4,13 @@ import { CreateParticipantPayload } from './participant.payload';
 
 @Injectable()
 export class ParticipantService {
-  constructor(private readonly participantRepository: ParticipantRepository) {}
+  constructor(private readonly participantRepository: ParticipantRepository) { }
 
   async insertParticipant(payload: CreateParticipantPayload) {
-    const level = await this.participantRepository.getLevelByUuid(payload.lastName)
-    if (level == null){
+    const level = await this.participantRepository.getLevelByUuid(
+      payload.LevelId,
+    );
+    if (level == null) {
       throw new NotFoundException(
         `Level with id "${payload.LevelId}" was not found`,
       );
