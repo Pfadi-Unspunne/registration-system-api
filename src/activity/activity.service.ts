@@ -17,7 +17,7 @@ export class ActivityService {
     private readonly activityRepository: ActivityRepository,
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
-  ) { }
+  ) {}
 
   async createActivity(activity: CreateActivityPayload) {
     const [level, leader] = await Promise.all([
@@ -43,7 +43,8 @@ export class ActivityService {
       );
     }
 
-    const insertedActivity = await this.activityRepository.insertActivity(activity);
+    const insertedActivity =
+      await this.activityRepository.insertActivity(activity);
 
     const participants = await this.activityRepository.getLevelParticipands(
       insertedActivity.LevelId,
@@ -163,6 +164,6 @@ export class ActivityService {
     if (!baseUrl) {
       throw new Error('REGISTRATION_BASE_URL is required');
     }
-    return `${baseUrl.replace(/\/$/, '')}/registration/${encodeURIComponent(registrationLinkId)}`;
+    return `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(registrationLinkId)}`;
   }
 }
