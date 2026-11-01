@@ -1,22 +1,16 @@
-import 'dotenv/config';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '../../generated/prisma/client';
+import { ConfigService } from '../config/config.service';
 
 @Injectable()
 export class DatabaseService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
-  constructor() {
-    const databaseUrl = process.env['DATABASE_URL'];
-
-    if (!databaseUrl) {
-      throw new Error('DATABASE_URL is not configured');
-    }
-
+  constructor(configService: ConfigService) {
     super({
-      adapter: new PrismaMariaDb(databaseUrl),
+      adapter: new PrismaMariaDb(configService.databaseUrl),
     });
   }
 

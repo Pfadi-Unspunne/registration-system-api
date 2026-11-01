@@ -10,6 +10,7 @@ import type { Parent } from 'generated/prisma/browser';
 import { MailService } from 'src/mail/mail.service';
 import { RegistrationLinkService } from 'src/registration_link/registration_link.service';
 import { CreateActivityPayload } from './activity.payload';
+import { ConfigService } from '../config/config.service';
 
 @Injectable()
 export class ActivityService {
@@ -17,6 +18,7 @@ export class ActivityService {
     private readonly activityRepository: ActivityRepository,
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
+    private readonly configService: ConfigService,
   ) {}
 
   async createActivity(activity: CreateActivityPayload) {
@@ -94,7 +96,7 @@ export class ActivityService {
 
       await this.mailService.sendMail(
         parent.email,
-        process.env['MAIL_SUBJECT'] ?? 'Neue Aktivität',
+        this.configService.mailSubject,
         html,
         text,
       );
@@ -159,11 +161,6 @@ export class ActivityService {
   }
 
   private buildRegistrationUrl(registrationLinkId: string): string {
-    const baseUrl = process.env['REGISTRATION_BASE_URL'];
-
-    if (!baseUrl) {
-      throw new Error('REGISTRATION_BASE_URL is required');
-    }
-    return `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(registrationLinkId)}`;
+    return `${this.configService.registrationBaseUrl.replace(/\/$/, '')}/${encodeURIComponent(registrationLinkId)}`;
   }
 }
