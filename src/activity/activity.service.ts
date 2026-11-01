@@ -82,6 +82,8 @@ export class ActivityService {
     const templatePaths = [
       join(__dirname, '../mail/templates/activity-invitation.html'),
       join(__dirname, '../../mail/templates/activity-invitation.html'),
+      join(process.cwd(), 'src/mail/templates/activity-invitation.html'),
+      join(process.cwd(), 'dist/src/mail/templates/activity-invitation.html'),
     ];
     let templatePath: string | undefined;
 
