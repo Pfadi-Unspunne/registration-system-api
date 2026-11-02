@@ -1,0 +1,24 @@
+info:
+  name: register participand
+  type: http
+  seq: 7
+
+http:
+  method: PATCH
+  url: "{{base_url}}/registration-link/"
+  body:
+    type: json
+    data: |-
+      {
+        "registrationLinkId":"fa17b270-d5fb-11f1-9b7f-c6933fcad2d6",
+        "participandId":"868facaa-d5fa-11f1-9b7f-c6933fcad2d6",
+        "register": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

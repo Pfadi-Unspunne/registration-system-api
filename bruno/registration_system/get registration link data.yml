@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/registration-link/d03cea1f-cf9f-11f1-9d6f-1a173df21b3e"
+  url: "{{base_url}}/registration-link/40ee0e65-d5fc-11f1-9b7f-c6933fcad2d6"
   auth: inherit
 
 settings:

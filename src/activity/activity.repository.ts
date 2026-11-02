@@ -4,8 +4,13 @@ import { DatabaseService } from '../database/database.service';
 
 @Injectable()
 export class ActivityRepository {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(private readonly databaseService: DatabaseService) { }
 
+  async listActivActivities() {
+    return this.databaseService.activity.findMany({
+      where: { endDate: { gt: new Date() } },
+    });
+  }
   async insertActivity(activity: Prisma.ActivityUncheckedCreateInput) {
     return this.databaseService.activity.create({
       data: activity,

@@ -19,7 +19,11 @@ export class ActivityService {
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
+
+  async listActiveActivities() {
+    return this.activityRepository.listActivActivities();
+  }
 
   async createActivity(activity: CreateActivityPayload) {
     const [level, leader] = await Promise.all([
