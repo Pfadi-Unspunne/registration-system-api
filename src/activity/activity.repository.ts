@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../../generated/prisma/client';
 import { DatabaseService } from '../database/database.service';
+import { Participant } from 'generated/prisma/browser';
 
 @Injectable()
 export class ActivityRepository {
@@ -9,6 +10,35 @@ export class ActivityRepository {
   async listActivActivities() {
     return this.databaseService.activity.findMany({
       where: { endDate: { gt: new Date() } },
+    });
+  }
+
+  async findByUuid(id: string) {
+    return this.databaseService.activity.findUnique({ where: { id } });
+  }
+
+  async findActivityParticipands(activityId: string): Promise<Participant[]> {
+    const unformatedParticipand =
+      await this.databaseService.activity_Participant.findMany({
+        where: {
+          activityId,
+        },
+        select: {
+          participand: true,
+        },
+      });
+
+    return unformatedParticipand.map((participant) => {
+      return {
+        id: participant.participand.id,
+        createdAt: participant.participand.createdAt,
+        updatedAt: participant.participand.updatedAt,
+        name: participant.participand.name,
+        LevelId: participant.participand.LevelId,
+        lastName: participant.participand.lastName,
+        scoutsName: participant.participand.scoutsName,
+        email: participant.participand.email,
+      };
     });
   }
   async insertActivity(activity: Prisma.ActivityUncheckedCreateInput) {

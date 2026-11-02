@@ -24,6 +24,17 @@ export class ActivityService {
   async listActiveActivities() {
     return this.activityRepository.listActivActivities();
   }
+  async listActivityParticipands(activityId: string) {
+    const activity = await this.activityRepository.findByUuid(activityId);
+
+    if (activity == null) {
+      throw new NotFoundException(
+        `No Activity with the id ${activityId} found`,
+      );
+    }
+
+    return this.activityRepository.findActivityParticipands(activityId);
+  }
 
   async createActivity(activity: CreateActivityPayload) {
     const [level, leader] = await Promise.all([
