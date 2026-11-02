@@ -6,6 +6,10 @@ import { CreateParticipantPayload } from './participant.payload';
 export class ParticipantService {
   constructor(private readonly participantRepository: ParticipantRepository) { }
 
+  async listParticipants() {
+    return this.participantRepository.listParticipants();
+  }
+
   async insertParticipant(payload: CreateParticipantPayload) {
     const level = await this.participantRepository.getLevelByUuid(
       payload.LevelId,
