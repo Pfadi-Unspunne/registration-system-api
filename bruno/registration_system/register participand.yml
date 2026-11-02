@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "registrationLinkId":"fa17b270-d5fb-11f1-9b7f-c6933fcad2d6",
+        "activityId":"fa17b270-d5fb-11f1-9b7f-c6933fcad2d6",
         "participandId":"868facaa-d5fa-11f1-9b7f-c6933fcad2d6",
         "register": true
       }

@@ -22,24 +22,6 @@ model RegistrationLink {
 
   parentId String
   parent   Parent @relation(fields: [parentId], references: [id])
-
-  registrationLinkParticipands RegistrationLink_Participand[]
-}
-
-model RegistrationLink_Participand {
-  id        String   @id @default(dbgenerated("(UUID())"))
-  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
-  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
-
-  registrationLinkId String
-  registrationLink   RegistrationLink @relation(fields: [registrationLinkId], references: [id])
-
-  participandId String
-  participand   Participant @relation(fields: [participandId], references: [id])
-
-  registered Boolean?
-
-  @@unique([registrationLinkId, participandId])
 }
 
 model Participant {
@@ -56,8 +38,7 @@ model Participant {
   level              Level                @relation(fields: [LevelId], references: [id])
   partisipantParents Partisipant_Parent[]
 
-  activityParticipants         Activity_Participant[]
-  registrationLinkParticipands RegistrationLink_Participand[]
+  activityParticipants Activity_Participant[]
 }
 
 model Partisipant_Parent {

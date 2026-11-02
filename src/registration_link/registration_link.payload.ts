@@ -9,7 +9,7 @@ export class RegisterParticipandPayload {
   participandId!: string;
 
   @IsUUID()
-  registrationLinkId!: string;
+  activityId!: string;
 
   @IsBoolean()
   register!: boolean;

@@ -46,8 +46,9 @@ export class RegistrationLinkService {
     );
 
     const participands =
-      await this.registrationLinkRepository.findPartisipandsByRegistrationLinkUuid(
-        id,
+      await this.registrationLinkRepository.findPartisipandsByActivityAndParentUuid(
+        registrationLink.activityId,
+        registrationLink.parentId,
       );
 
     if (parent == null || activity == null) {
@@ -67,7 +68,7 @@ export class RegistrationLinkService {
 
   async registerParticipand(
     participandId: string,
-    registrationLinkId: string,
+    activityId: string,
     register: boolean,
   ) {
     const participand =
@@ -81,18 +82,30 @@ export class RegistrationLinkService {
       );
     }
 
-    const registrationLink =
-      await this.registrationLinkRepository.findByUuid(registrationLinkId);
+    const activity =
+      await this.registrationLinkRepository.findActivityByUuid(activityId);
 
-    if (registrationLink == null) {
+    if (activity == null) {
       throw new NotFoundException(
-        `No Registration Link with id ${registrationLinkId} found`,
+        `No Activity with id ${activityId} found`,
+      );
+    }
+
+    const activityParticipant =
+      await this.registrationLinkRepository.findActivityParticipant(
+        activityId,
+        participandId,
+      );
+
+    if (activityParticipant == null) {
+      throw new NotFoundException(
+        `Participand ${participandId} is not registered for activity ${activityId}`,
       );
     }
 
     return this.registrationLinkRepository.registerParticipand(
       participandId,
-      registrationLinkId,
+      activityId,
       register,
     );
   }

@@ -58,25 +58,9 @@ export class ActivityRepository {
     });
   }
 
-  async createRegistrationLink(
-    participandIds: string[],
-    activityId: string,
-    parentId: string,
-  ) {
-    const createdRegistrationLink =
-      await this.databaseService.registrationLink.create({
-        data: { activityId: activityId, parentId: parentId },
-      });
-
-    for (let i = 0; i < participandIds.length; i++) {
-      await this.databaseService.registrationLink_Participand.create({
-        data: {
-          participandId: participandIds[i],
-          registrationLinkId: createdRegistrationLink.id,
-        },
-      });
-    }
-
-    return createdRegistrationLink;
+  async createRegistrationLink(activityId: string, parentId: string) {
+    return this.databaseService.registrationLink.create({
+      data: { activityId, parentId },
+    });
   }
 }

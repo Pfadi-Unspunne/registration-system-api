@@ -23,7 +23,7 @@ export class RegistrationLinkController {
   registerParticipand(@Body() payload: RegisterParticipandPayload) {
     return this.registrationLinkService.registerParticipand(
       payload.participandId,
-      payload.registrationLinkId,
+      payload.activityId,
       payload.register,
     );
   }

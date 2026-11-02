@@ -7,7 +7,7 @@ export class RegistrationLinkRepository {
 
   async createRegistrationLink(parentId: string, activityId: string) {
     return this.databaseService.$transaction(async (transaction) => {
-      const parent = await transaction.parent.findUniqueOrThrow({
+      await transaction.parent.findUniqueOrThrow({
         where: { id: parentId },
         select: {
           partisipantParents: {
@@ -20,14 +20,6 @@ export class RegistrationLinkRepository {
         data: {
           parentId,
           activityId,
-          registrationLinkParticipands: {
-            create: parent.partisipantParents.map(({ participantId }) => ({
-              participandId: participantId,
-            })),
-          },
-        },
-        include: {
-          registrationLinkParticipands: true,
         },
       });
     });
@@ -47,19 +39,29 @@ export class RegistrationLinkRepository {
     return this.databaseService.activity.findUnique({ where: { id: uuid } });
   }
 
-  async findPartisipandsByRegistrationLinkUuid(id: string) {
-    const registrationLinkParticipands =
-      await this.databaseService.registrationLink_Participand.findMany({
-        where: { registrationLinkId: id },
+  async findPartisipandsByActivityAndParentUuid(
+    activityId: string,
+    parentId: string,
+  ) {
+    const activityParticipants =
+      await this.databaseService.activity_Participant.findMany({
+        where: {
+          activityId,
+          participand: {
+            partisipantParents: {
+              some: { parentId },
+            },
+          },
+        },
         select: {
-          registered: true,
+          registerd: true,
           participand: true,
         },
       });
 
-    return registrationLinkParticipands.map(({ participand, registered }) => ({
+    return activityParticipants.map(({ participand, registerd }) => ({
       ...participand,
-      registered,
+      registered: registerd,
     }));
   }
 
@@ -68,21 +70,32 @@ export class RegistrationLinkRepository {
   }
   async registerParticipand(
     participandId: string,
-    registrationLinkId: string,
+    activityId: string,
     register: boolean,
   ) {
-    return this.databaseService.registrationLink_Participand.update({
+    return this.databaseService.activity_Participant.update({
       where: {
-        registrationLinkId_participandId: {
-          registrationLinkId,
+        activityId_participandId: {
+          activityId,
           participandId,
         },
       },
-      data: { registered: register },
+      data: { registerd: register },
       select: {
         participandId: true,
-        registrationLinkId: true,
-        registered: true,
+        activityId: true,
+        registerd: true,
+      },
+    });
+  }
+
+  findActivityParticipant(activityId: string, participandId: string) {
+    return this.databaseService.activity_Participant.findUnique({
+      where: {
+        activityId_participandId: {
+          activityId,
+          participandId,
+        },
       },
     });
   }
