@@ -1,0 +1,16 @@
+info:
+  name: List Participants
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{base_url}}/participant"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

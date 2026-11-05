@@ -7,4 +7,5 @@ export class ParticipantResponse {
   scoutsName!: string;
   email!: string;
   LevelId!: string;
+  registered?: boolean | null;
 }

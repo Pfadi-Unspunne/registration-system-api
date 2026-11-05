@@ -24,20 +24,22 @@ export class ActivityRepository {
           activityId,
         },
         select: {
+          registerd: true,
           participand: true,
         },
       });
 
-    return unformatedParticipand.map((participant) => {
+    return unformatedParticipand.map(({ participand, registerd }) => {
       return {
-        id: participant.participand.id,
-        createdAt: participant.participand.createdAt,
-        updatedAt: participant.participand.updatedAt,
-        name: participant.participand.name,
-        LevelId: participant.participand.LevelId,
-        lastName: participant.participand.lastName,
-        scoutsName: participant.participand.scoutsName,
-        email: participant.participand.email,
+        id: participand.id,
+        createdAt: participand.createdAt,
+        updatedAt: participand.updatedAt,
+        name: participand.name,
+        LevelId: participand.LevelId,
+        lastName: participand.lastName,
+        scoutsName: participand.scoutsName,
+        email: participand.email,
+        registered: registerd,
       };
     });
   }

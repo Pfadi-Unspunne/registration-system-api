@@ -10,12 +10,12 @@ http:
     type: json
     data: |-
       {
-        "name": "Finanz Aktivität",
+        "name": "Coolste Finanz Aktivität",
         "description": "Hallo wir haben eine coole Finanz Aktivität",
-        "startDate": "2026-10-10T09:00:00.000Z",
-        "endDate": "2026-10-10T16:00:00.000Z",
-        "LevelId": "128abd29-d60c-11f1-9b7f-c6933fcad2d6",
-        "leaderId": "237cec4a-d60c-11f1-9b7f-c6933fcad2d6"
+        "startDate": "2026-12-03T09:00:00.000Z",
+        "endDate": "2026-12-03T16:00:00.000Z",
+        "LevelId": "8e2394c7-d7a2-11f1-8b55-a22e21650415",
+        "leaderId": "a105afe9-d7a2-11f1-8b55-a22e21650415"
       }
   auth: inherit
 
