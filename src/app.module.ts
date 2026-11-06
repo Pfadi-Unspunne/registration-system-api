@@ -2,15 +2,15 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DatabaseModule } from './database/database.module';
-import { ActivityModule } from './activity/activity.module';
-import { ParticipantModule } from './participant/participant.module';
-import { ParentModule } from './parent/parent.module';
-import { LeaderModule } from './leader/leader.module';
-import { LevelModule } from './level/level.module';
-import { MailModule } from './mail/mail.module';
-import { RegistrationLinkModule } from './registration_link/registration_link.module';
+import { ActivityModule } from './api/activity.module';
+import { ParticipantModule } from './api/participant.module';
+import { ParentModule } from './api/parent.module';
+import { LeaderModule } from './api/leader.module';
+import { LevelModule } from './api/level.module';
+import { MailModule } from './utils/mail/mail.module';
+import { RegistrationLinkModule } from './api/registration_link.module';
 import { ConfigModule } from './config/config.module';
-import { AuthModule } from './auth/auth.module';
+import { AuthModule } from './api/auth.module';
 
 @Module({
   imports: [
