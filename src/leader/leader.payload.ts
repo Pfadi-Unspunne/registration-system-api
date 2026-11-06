@@ -1,4 +1,10 @@
-import { IsEmail, IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  IsUUID,
+  MinLength,
+} from 'class-validator';
 
 export class CreateLeaderPayload {
   @IsString()
@@ -18,4 +24,9 @@ export class CreateLeaderPayload {
 
   @IsUUID()
   LevelId!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(13)
+  password!: string;
 }

@@ -1,10 +1,12 @@
-import { Get, Body, Controller, Post, Param } from '@nestjs/common';
+import { Get, Body, Controller, Post, Param, UseGuards } from '@nestjs/common';
 import { ActivityService } from './activity.service';
 import { CreateActivityPayload } from './activity.payload';
 import { ActivityResponse } from './activity.response';
 import { ParticipantResponse } from 'src/participant/participant.response';
+import { AuthGuard } from 'src/auth/auth.guard';
 
 @Controller('activity')
+@UseGuards(AuthGuard)
 export class ActivityController {
   constructor(private readonly activityService: ActivityService) { }
 

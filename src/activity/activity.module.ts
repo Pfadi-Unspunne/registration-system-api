@@ -10,4 +10,4 @@ import { RegistrationLinkModule } from 'src/registration_link/registration_link.
   controllers: [ActivityController],
   providers: [ActivityService, ActivityRepository, MailService],
 })
-export class ActivityModule {}
+export class ActivityModule { }

@@ -1,4 +1,11 @@
-import { IsEmail, IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import {
+  ArrayMinSize,
+  IsArray,
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 
 export class CreateParticipantPayload {
   @IsString()
@@ -18,4 +25,9 @@ export class CreateParticipantPayload {
 
   @IsUUID()
   LevelId!: string;
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @IsUUID('all', { each: true })
+  parentIds!: string[];
 }

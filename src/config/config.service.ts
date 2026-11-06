@@ -53,6 +53,20 @@ export class ConfigService {
     return this.required('REGISTRATION_BASE_URL');
   }
 
+  get jwtSecret(): string {
+    return this.required('JWT_SECRET');
+  }
+
+  get jwtExpiresInSeconds(): number {
+    const expiresIn = Number(this.required('JWT_EXPIRES_IN_SECONDS'));
+
+    if (!Number.isInteger(expiresIn) || expiresIn <= 0) {
+      throw new Error('JWT_EXPIRES_IN_SECONDS must be a positive integer');
+    }
+
+    return expiresIn;
+  }
+
   get port(): number {
     const port = Number(process.env['PORT'] ?? 3000);
 

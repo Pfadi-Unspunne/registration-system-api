@@ -4,7 +4,7 @@ import { CreateParticipantPayload } from './participant.payload';
 
 @Injectable()
 export class ParticipantService {
-  constructor(private readonly participantRepository: ParticipantRepository) { }
+  constructor(private readonly participantRepository: ParticipantRepository) {}
 
   async listParticipants() {
     return this.participantRepository.listParticipants();
@@ -19,6 +19,34 @@ export class ParticipantService {
         `Level with id "${payload.LevelId}" was not found`,
       );
     }
-    return this.participantRepository.insertParticipant(payload);
+
+    for (let i = 0; i < payload.parentIds.length; i++) {
+      const parent = await this.participantRepository.findParentByUuid(
+        payload.parentIds[i],
+      );
+
+      if (parent == null) {
+        throw new NotFoundException(
+          `parent with id: ${payload.parentIds[i]} not found`,
+        );
+      }
+    }
+
+    return this.participantRepository.insertParticipant({
+      name: payload.name,
+      lastName: payload.lastName,
+      scoutsName: payload.scoutsName,
+      email: payload.email,
+      level: {
+        connect: { id: payload.LevelId },
+      },
+      partisipantParents: {
+        create: payload.parentIds.map((parentId) => ({
+          parent: {
+            connect: { id: parentId },
+          },
+        })),
+      },
+    });
   }
 }

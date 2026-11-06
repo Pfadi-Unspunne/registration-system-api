@@ -10,6 +10,7 @@ import { LevelModule } from './level/level.module';
 import { MailModule } from './mail/mail.module';
 import { RegistrationLinkModule } from './registration_link/registration_link.module';
 import { ConfigModule } from './config/config.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ConfigModule } from './config/config.module';
     MailModule,
     RegistrationLinkModule,
     ConfigModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

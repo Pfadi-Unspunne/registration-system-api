@@ -6,6 +6,10 @@ import { DatabaseService } from '../database/database.service';
 export class ParentRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
+  async listParents() {
+    return this.databaseService.parent.findMany();
+  }
+
   async insertParent(parent: Prisma.ParentUncheckedCreateInput) {
     return this.databaseService.parent.create({ data: parent });
   }
