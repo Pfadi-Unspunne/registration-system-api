@@ -10,11 +10,12 @@ http:
     type: json
     data: |-
       {
-        "name": "Lina",
+        "name": "Lina2",
         "lastName": "Muster",
         "scoutsName": "Lina M.",
         "email": "lina.muster@example.com",
-        "LevelId": "128abd29-d60c-11f1-9b7f-c6933fcad2d6"
+        "LevelId": "100165e3-d9e1-11f1-a5f1-6ebeaab5800f",
+        "parentIds":["0a7b83b8-d9d9-11f1-a5f1-6ebeaab5800f"]
       }
   auth: inherit
 

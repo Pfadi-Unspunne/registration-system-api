@@ -4,7 +4,7 @@ import { DatabaseService } from '../database.service';
 
 @Injectable()
 export class ParticipantRepository {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(private readonly databaseService: DatabaseService) { }
 
   async listParticipants() {
     return this.databaseService.participant.findMany();
@@ -20,5 +20,23 @@ export class ParticipantRepository {
   }
   async insertParticipant(participant: Prisma.ParticipantCreateInput) {
     return this.databaseService.participant.create({ data: participant });
+  }
+  async updateParticipant(
+    id: string,
+    participant: Prisma.ParticipantUpdateInput,
+  ) {
+    return this.databaseService.participant.update({
+      where: { id },
+      data: { ...participant },
+    });
+  }
+
+  async insertParticipantParent(participantId: string, parentId: string) {
+    return this.databaseService.partisipantParent.create({
+      data: {
+        participantId,
+        parentId,
+      },
+    });
   }
 }

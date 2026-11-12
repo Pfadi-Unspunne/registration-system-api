@@ -1,0 +1,22 @@
+info:
+  name: updte participant
+  type: http
+  seq: 12
+
+http:
+  method: PATCH
+  url: "{{base_url}}/participant/2c409063-d9e1-11f1-a5f1-6ebeaab5800f"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "newer new name"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

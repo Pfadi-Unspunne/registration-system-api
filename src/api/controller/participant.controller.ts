@@ -1,13 +1,24 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ParticipantService } from 'src/api/participant.service';
-import { CreateParticipantPayload } from 'src/api/payload/participant.payload';
+import {
+  CreateParticipantPayload,
+  UpateParticpantPayload,
+} from 'src/api/payload/participant.payload';
 import { ParticipantResponse } from 'src/api/response/participant.response';
 import { AuthGuard } from 'src/api/auth.guard';
 
 @Controller('participant')
 @UseGuards(AuthGuard)
 export class ParticipantController {
-  constructor(private readonly participantService: ParticipantService) {}
+  constructor(private readonly participantService: ParticipantService) { }
 
   @Get()
   async listParticipadts(): Promise<ParticipantResponse[]> {
@@ -19,5 +30,13 @@ export class ParticipantController {
     @Body() payload: CreateParticipantPayload,
   ): Promise<ParticipantResponse> {
     return this.participantService.insertParticipant(payload);
+  }
+
+  @Patch('/:id')
+  async patchParticipant(
+    @Param() params: { id: string },
+    @Body() payload: UpateParticpantPayload,
+  ) {
+    return this.participantService.updateParticipant(params.id, payload);
   }
 }

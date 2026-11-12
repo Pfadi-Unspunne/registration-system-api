@@ -48,12 +48,12 @@ model Participant {
 
   LevelId            String
   level              Level                @relation(fields: [LevelId], references: [id])
-  partisipantParents Partisipant_Parent[]
+  partisipantParents PartisipantParent[]
 
   activityParticipants Activity_Participant[]
 }
 
-model Partisipant_Parent {
+model PartisipantParent {
   id        String   @id @default(dbgenerated("(UUID())"))
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
   updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
@@ -63,6 +63,7 @@ model Partisipant_Parent {
 
   participant Participant @relation(fields: [participantId], references: [id])
   parent      Parent      @relation(fields: [parentId], references: [id])
+	@@map("Partisipant_Parent")
 }
 
 model Parent {
@@ -74,7 +75,7 @@ model Parent {
   lastName String
   email    String
 
-  partisipantParents Partisipant_Parent[]
+  partisipantParents PartisipantParent[]
   registrationLinks  RegistrationLink[]
 }
 
