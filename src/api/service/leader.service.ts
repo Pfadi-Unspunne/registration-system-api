@@ -35,7 +35,7 @@ export class LeaderService {
     });
 
     await this.authService.createUser(
-      payload.scoutsName,
+      payload.email,
       password,
       insertedLeader.id,
     );
