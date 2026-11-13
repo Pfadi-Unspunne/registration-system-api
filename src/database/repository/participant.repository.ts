@@ -4,22 +4,31 @@ import { DatabaseService } from '../database.service';
 
 @Injectable()
 export class ParticipantRepository {
-  constructor(private readonly databaseService: DatabaseService) { }
+  constructor(private readonly databaseService: DatabaseService) {}
 
   async listParticipants() {
-    return this.databaseService.participant.findMany();
+    return this.databaseService.participant.findMany({
+      include: { person: true },
+    });
   }
   async findByUuid(id: string) {
-    return this.databaseService.participant.findUnique({ where: { id } });
+    return this.databaseService.participant.findUnique({
+      where: { id },
+      include: { person: true },
+    });
   }
 
   async findByLevelId(levelId: string) {
     return this.databaseService.participant.findMany({
       where: { LevelId: levelId },
+      include: { person: true },
     });
   }
   async insertParticipant(participant: Prisma.ParticipantCreateInput) {
-    return this.databaseService.participant.create({ data: participant });
+    return this.databaseService.participant.create({
+      data: participant,
+      include: { person: true },
+    });
   }
   async updateParticipant(
     id: string,
@@ -28,6 +37,14 @@ export class ParticipantRepository {
     return this.databaseService.participant.update({
       where: { id },
       data: { ...participant },
+      include: { person: true },
+    });
+  }
+
+  async updatePerson(personId: string, person: Prisma.PersonUpdateInput) {
+    return this.databaseService.person.update({
+      where: { id: personId },
+      data: person,
     });
   }
 

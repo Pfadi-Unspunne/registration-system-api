@@ -12,6 +12,21 @@ datasource db {
   provider = "mysql"
 }
 
+model Person {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  name     String
+  lastName String
+  email    String
+
+  participant Participant?
+  parent      Parent?
+  leader      Leader?
+  user        User?
+}
+
 model User {
   id        String   @id @default(dbgenerated("(UUID())"))
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
@@ -20,8 +35,8 @@ model User {
   username String @unique
   password String
 
-  leaderId String
-  leader   Leader @relation(fields: [leaderId], references: [id])
+  personId String @unique
+  person   Person @relation(fields: [personId], references: [id])
 }
 
 model RegistrationLink {
@@ -41,13 +56,12 @@ model Participant {
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
   updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
-  name       String
-  lastName   String
+  personId   String @unique
+  person     Person @relation(fields: [personId], references: [id])
   scoutsName String
-  email      String
 
   LevelId            String
-  level              Level                @relation(fields: [LevelId], references: [id])
+  level              Level               @relation(fields: [LevelId], references: [id])
   partisipantParents PartisipantParent[]
 
   activityParticipants Activity_Participant[]
@@ -63,7 +77,8 @@ model PartisipantParent {
 
   participant Participant @relation(fields: [participantId], references: [id])
   parent      Parent      @relation(fields: [parentId], references: [id])
-	@@map("Partisipant_Parent")
+
+  @@map("Partisipant_Parent")
 }
 
 model Parent {
@@ -71,9 +86,8 @@ model Parent {
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
   updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
-  name     String
-  lastName String
-  email    String
+  personId String @unique
+  person   Person @relation(fields: [personId], references: [id])
 
   partisipantParents PartisipantParent[]
   registrationLinks  RegistrationLink[]
@@ -84,15 +98,13 @@ model Leader {
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
   updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
 
-  name       String
-  lastName   String
+  personId   String @unique
+  person     Person @relation(fields: [personId], references: [id])
   scoutsName String
-  email      String
 
   LevelId    String
   level      Level      @relation(fields: [LevelId], references: [id])
   Activities Activity[]
-  users      User[]
 }
 
 model Activity {

@@ -7,10 +7,31 @@ export class ParentService {
   constructor(private readonly parentRepository: ParentRepository) {}
 
   async listParents() {
-    return this.parentRepository.listParents();
+    const parents = await this.parentRepository.listParents();
+    return parents.map(({ person, ...parent }) => ({
+      ...parent,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    }));
   }
 
   async insertParent(payload: CreateParentPayload) {
-    return this.parentRepository.insertParent(payload);
+    const parent = await this.parentRepository.insertParent({
+      person: {
+        create: {
+          name: payload.name,
+          lastName: payload.lastName,
+          email: payload.email,
+        },
+      },
+    });
+    const { person, ...parentData } = parent;
+    return {
+      ...parentData,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    };
   }
 }

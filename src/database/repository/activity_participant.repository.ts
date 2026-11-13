@@ -19,7 +19,11 @@ export class ActivityParticipantRepository {
       },
       select: {
         registerd: true,
-        participand: true,
+        participand: {
+          include: {
+            person: true,
+          },
+        },
       },
     });
   }

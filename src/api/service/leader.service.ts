@@ -20,8 +20,19 @@ export class LeaderService {
       );
     }
     const { password, ...leaderPayload } = payload;
-    const insertedLeader =
-      await this.leaderRepository.insertLeader(leaderPayload);
+    const insertedLeader = await this.leaderRepository.insertLeader({
+      scoutsName: leaderPayload.scoutsName,
+      level: {
+        connect: { id: leaderPayload.LevelId },
+      },
+      person: {
+        create: {
+          name: leaderPayload.name,
+          lastName: leaderPayload.lastName,
+          email: leaderPayload.email,
+        },
+      },
+    });
 
     await this.authService.createUser(
       payload.scoutsName,
@@ -29,6 +40,12 @@ export class LeaderService {
       insertedLeader.id,
     );
 
-    return insertedLeader;
+    const { person, ...leader } = insertedLeader;
+    return {
+      ...leader,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    };
   }
 }

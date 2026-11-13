@@ -7,7 +7,6 @@ import { JwtService } from '@nestjs/jwt';
 import { UserRepository } from 'src/database/repository/user.repository';
 import * as bcrypt from 'bcrypt';
 import { LeaderRepository } from 'src/database/repository/leader.repository';
-import { User } from 'generated/prisma/browser';
 import { LoginResponse } from 'src/api/response/login.response';
 
 @Injectable()
@@ -30,13 +29,13 @@ export class AuthService {
     }
     const salt = await bcrypt.genSalt();
     const hashedPassword: string = await bcrypt.hash(password, salt);
-    return this.userRepository.createUser(
-      {
-        username: username,
-        password: hashedPassword,
+    return this.userRepository.createUser({
+      username,
+      password: hashedPassword,
+      person: {
+        connect: { id: leader.personId },
       },
-      leaderId,
-    );
+    });
   }
   async login(username: string, password: string): Promise<LoginResponse> {
     const user = await this.userRepository.findUserByUsername(username);
@@ -49,20 +48,28 @@ export class AuthService {
       throw new UnauthorizedException();
     }
 
+    const leaderId = user.person.leader?.id;
+    if (!leaderId) {
+      throw new UnauthorizedException();
+    }
     const token = await this.generateJwtToken(user);
 
     return {
       sub: user.id,
-      leaderId: user.leaderId,
+      leaderId,
       token: token,
     };
   }
 
-  async generateJwtToken(user: User) {
+  async generateJwtToken(user: {
+    id: string;
+    username: string;
+    person: { leader: { id: string } | null };
+  }) {
     const tokenPayload = {
       sub: user.id,
       username: user.username,
-      leaderId: user.leaderId,
+      leaderId: user.person.leader?.id,
     };
 
     const token = await this.jwtService.signAsync(tokenPayload);

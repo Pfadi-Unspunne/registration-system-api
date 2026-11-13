@@ -61,17 +61,29 @@ export class RegistrationLinkService {
         'No parent or activity found for this registration',
       );
     }
+    const { person, ...parentData } = parent;
     return {
       id: registrationLink.id,
       createdAt: registrationLink.createdAt,
       updatedAt: registrationLink.updatedAt,
       participands:
-        activityParticipants?.map(({ participand, registerd }) => ({
-          ...participand,
-          registered: registerd,
-        })) ?? [],
+        activityParticipants?.map(({ participand, registerd }) => {
+          const { person, ...participant } = participand;
+          return {
+            ...participant,
+            name: person.name,
+            lastName: person.lastName,
+            email: person.email,
+            registered: registerd,
+          };
+        }) ?? [],
       activity: activity,
-      parent: parent,
+      parent: {
+        ...parentData,
+        name: person.name,
+        lastName: person.lastName,
+        email: person.email,
+      },
     };
   }
 

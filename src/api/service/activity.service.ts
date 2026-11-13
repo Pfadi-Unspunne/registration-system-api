@@ -46,10 +46,16 @@ export class ActivityService {
       await this.activityParticipantRepository.findByActivityId(activityId);
 
     return (
-      participants?.map(({ participand, registerd }) => ({
-        ...participand,
-        registered: registerd,
-      })) ?? []
+      participants?.map(({ participand, registerd }) => {
+        const { person, ...participant } = participand;
+        return {
+          ...participant,
+          name: person.name,
+          lastName: person.lastName,
+          email: person.email,
+          registered: registerd,
+        };
+      }) ?? []
     );
   }
 
@@ -123,7 +129,7 @@ export class ActivityService {
       ].join('\n');
 
       await this.mailService.sendMail(
-        parent.email,
+        parent.person.email,
         this.configService.mailSubject,
         html,
         text,

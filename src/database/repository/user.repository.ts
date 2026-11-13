@@ -6,17 +6,19 @@ import { DatabaseService } from '../database.service';
 export class UserRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async createUser(
-    user: Prisma.UserCreateWithoutLeaderInput,
-    leaderId: string,
-  ) {
-    return this.databaseService.user.create({
-      data: { ...user, leaderId: leaderId },
-    });
+  async createUser(user: Prisma.UserCreateInput) {
+    return this.databaseService.user.create({ data: user });
   }
   async findUserByUsername(username: string) {
-    return await this.databaseService.user.findUnique({
+    return this.databaseService.user.findUnique({
       where: { username },
+      include: {
+        person: {
+          include: {
+            leader: true,
+          },
+        },
+      },
     });
   }
 }

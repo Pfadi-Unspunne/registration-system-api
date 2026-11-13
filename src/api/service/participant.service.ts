@@ -14,10 +14,16 @@ export class ParticipantService {
     private readonly participantRepository: ParticipantRepository,
     private readonly parentRepository: ParentRepository,
     private readonly levelRepository: LevelRepository,
-  ) { }
+  ) {}
 
   async listParticipants() {
-    return this.participantRepository.listParticipants();
+    const participants = await this.participantRepository.listParticipants();
+    return participants.map(({ person, ...participant }) => ({
+      ...participant,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    }));
   }
 
   async insertParticipant(payload: CreateParticipantPayload) {
@@ -40,11 +46,15 @@ export class ParticipantService {
       }
     }
 
-    return this.participantRepository.insertParticipant({
-      name: payload.name,
-      lastName: payload.lastName,
+    const participant = await this.participantRepository.insertParticipant({
       scoutsName: payload.scoutsName,
-      email: payload.email,
+      person: {
+        create: {
+          name: payload.name,
+          lastName: payload.lastName,
+          email: payload.email,
+        },
+      },
       level: {
         connect: { id: payload.LevelId },
       },
@@ -56,6 +66,13 @@ export class ParticipantService {
         })),
       },
     });
+    const { person, ...participantData } = participant;
+    return {
+      ...participantData,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    };
   }
 
   async updateParticipant(id: string, payload: UpateParticpantPayload) {
@@ -65,11 +82,12 @@ export class ParticipantService {
     }
 
     const updateData: Prisma.ParticipantUpdateInput = {};
+    const personData: Prisma.PersonUpdateInput = {};
 
-    if (payload.name != null) updateData.name = payload.name;
-    if (payload.lastName != null) updateData.lastName = payload.lastName;
+    if (payload.name != null) personData.name = payload.name;
+    if (payload.lastName != null) personData.lastName = payload.lastName;
     if (payload.scoutsName != null) updateData.scoutsName = payload.scoutsName;
-    if (payload.email != null) updateData.email = payload.email;
+    if (payload.email != null) personData.email = payload.email;
     if (payload.LevelId != null) {
       updateData.level = { connect: { id: payload.LevelId } };
     }
@@ -83,6 +101,23 @@ export class ParticipantService {
       }
     }
 
-    return this.participantRepository.updateParticipant(id, updateData);
+    if (Object.keys(personData).length > 0) {
+      await this.participantRepository.updatePerson(
+        foundParticipant.personId,
+        personData,
+      );
+    }
+
+    const participant = await this.participantRepository.updateParticipant(
+      id,
+      updateData,
+    );
+    const { person, ...participantData } = participant;
+    return {
+      ...participantData,
+      name: person.name,
+      lastName: person.lastName,
+      email: person.email,
+    };
   }
 }
