@@ -1,5 +1,5 @@
 import { Body, Controller, Post, UseGuards } from '@nestjs/common';
-import { LeaderService } from 'src/api/leader.service';
+import { LeaderService } from 'src/api/service/leader.service';
 import { CreateLeaderPayload } from 'src/api/payload/leader.payload';
 import { LeaderResponse } from 'src/api/response/leader.response';
 import { AuthGuard } from 'src/api/auth.guard';

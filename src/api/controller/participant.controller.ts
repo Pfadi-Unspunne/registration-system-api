@@ -7,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { ParticipantService } from 'src/api/participant.service';
+import { ParticipantService } from 'src/api/service/participant.service';
 import {
   CreateParticipantPayload,
   UpateParticpantPayload,

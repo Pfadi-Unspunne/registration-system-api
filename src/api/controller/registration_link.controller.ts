@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
-import { RegistrationLinkService } from 'src/api/registration_link.service';
+import { RegistrationLinkService } from 'src/api/service/registration_link.service';
 import {
   GetRegistrationLinkPayload,
   RegisterParticipandPayload,

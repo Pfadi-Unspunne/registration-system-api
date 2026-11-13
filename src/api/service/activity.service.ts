@@ -12,7 +12,7 @@ import { LevelRepository } from 'src/database/repository/level.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { MailService } from 'src/utils/mail/mail.service';
-import { RegistrationLinkService } from 'src/api/registration_link.service';
+import { RegistrationLinkService } from 'src/api/service/registration_link.service';
 import { CreateActivityPayload } from 'src/api/payload/activity.payload';
 import { ConfigService } from 'src/config/config.service';
 

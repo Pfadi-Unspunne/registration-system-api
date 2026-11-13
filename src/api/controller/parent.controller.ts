@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { ParentService } from 'src/api/parent.service';
+import { ParentService } from 'src/api/service/parent.service';
 import { CreateParentPayload } from 'src/api/payload/parent.payload';
 import { ParentResponse } from 'src/api/response/parent.response';
 import { AuthGuard } from 'src/api/auth.guard';

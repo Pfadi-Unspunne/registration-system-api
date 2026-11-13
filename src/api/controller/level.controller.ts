@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { LevelService } from 'src/api/level.service';
+import { LevelService } from 'src/api/service/level.service';
 import { CreateLevelPayload } from 'src/api/payload/level.payload';
 import { LevelResponse } from 'src/api/response/level.response';
 import { AuthGuard } from 'src/api/auth.guard';

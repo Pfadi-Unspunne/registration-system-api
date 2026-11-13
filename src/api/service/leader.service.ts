@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { LeaderRepository } from 'src/database/repository/leader.repository';
 import { CreateLeaderPayload } from 'src/api/payload/leader.payload';
-import { AuthService } from 'src/api/auth.service';
+import { AuthService } from 'src/api/service/auth.service';
 import { LevelRepository } from 'src/database/repository/level.repository';
 
 @Injectable()
