@@ -14,8 +14,8 @@ http:
         "description": "Hallo wir haben eine coole Finanz Aktivität",
         "startDate": "2026-12-03T09:00:00.000Z",
         "endDate": "2026-12-03T16:00:00.000Z",
-        "LevelId": "8e2394c7-d7a2-11f1-8b55-a22e21650415",
-        "leaderId": "a105afe9-d7a2-11f1-8b55-a22e21650415"
+        "leaderId": "fc6ff6c6-df39-11f1-af0e-6e67e27e4d71",
+        "participantIds":["235b850e-df3b-11f1-af0e-6e67e27e4d71"]
       }
   auth: inherit
 

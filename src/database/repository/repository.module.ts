@@ -8,6 +8,7 @@ import { ParentRepository } from 'src/database/repository/parent.repository';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { RegistrationLinkRepository } from 'src/database/repository/registration_link.repository';
 import { UserRepository } from 'src/database/repository/user.repository';
+import { FilterRepository } from './filter.repository';
 
 const repositories = [
   ActivityParticipantRepository,
@@ -18,6 +19,7 @@ const repositories = [
   ParticipantRepository,
   RegistrationLinkRepository,
   UserRepository,
+  FilterRepository,
 ];
 
 @Module({
@@ -25,4 +27,4 @@ const repositories = [
   providers: repositories,
   exports: repositories,
 })
-export class RepositoryModule {}
+export class RepositoryModule { }

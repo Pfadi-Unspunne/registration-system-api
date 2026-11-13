@@ -7,6 +7,7 @@ import { ParentController } from './parent.controller';
 import { ParticipantController } from './participant.controller';
 import { RegistrationLinkController } from './registration_link.controller';
 import { ServiceModule } from '../service/service.module';
+import { FilterController } from './filter.controller';
 
 @Module({
   imports: [ServiceModule],
@@ -18,6 +19,7 @@ import { ServiceModule } from '../service/service.module';
     ParentController,
     ParticipantController,
     RegistrationLinkController,
+    FilterController,
   ],
 })
 export class ControllerModule {}

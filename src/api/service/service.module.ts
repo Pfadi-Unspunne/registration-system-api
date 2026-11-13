@@ -12,6 +12,7 @@ import { ParentService } from './parent.service';
 import { ParticipantService } from './participant.service';
 import { RegistrationLinkService } from './registration_link.service';
 import { RepositoryModule } from 'src/database/repository/repository.module';
+import { FilterService } from './filter.service';
 
 const services = [
   ActivityService,
@@ -21,6 +22,7 @@ const services = [
   ParentService,
   ParticipantService,
   RegistrationLinkService,
+  FilterService,
 ];
 
 @Module({

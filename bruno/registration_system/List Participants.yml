@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/participant"
+  url: "{{base_url}}/participant?filter=c80da027-df3d-11f1-af0e-6e67e27e4d71"
+  params:
+    - name: filter
+      value: c80da027-df3d-11f1-af0e-6e67e27e4d71
+      type: query
   auth: inherit
 
 settings:

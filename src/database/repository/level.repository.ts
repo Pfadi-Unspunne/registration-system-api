@@ -17,4 +17,11 @@ export class LevelRepository {
   async insertLevel(level: Prisma.LevelUncheckedCreateInput) {
     return this.databaseService.level.create({ data: level });
   }
+
+  async updateLevel(id: string, level: Prisma.LevelUpdateInput) {
+    return this.databaseService.level.update({
+      where: { id },
+      data: level,
+    });
+  }
 }

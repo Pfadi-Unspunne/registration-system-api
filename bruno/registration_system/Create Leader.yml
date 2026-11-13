@@ -15,7 +15,7 @@ http:
         "scoutsName": "Peppino",
         "email": "peppino@unspunne.ch",
         "password": "password12345",
-        "LevelId": "128abd29-d60c-11f1-9b7f-c6933fcad2d6"
+        "LevelId": "bc71361a-df39-11f1-af0e-6e67e27e4d71"
       }
   auth: inherit
 

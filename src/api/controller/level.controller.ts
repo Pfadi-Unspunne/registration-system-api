@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { LevelService } from 'src/api/service/level.service';
 import { CreateLevelPayload } from 'src/api/payload/level.payload';
 import { LevelResponse } from 'src/api/response/level.response';
@@ -19,5 +27,13 @@ export class LevelController {
     @Body() payload: CreateLevelPayload,
   ): Promise<LevelResponse> {
     return this.levelService.insertLevel(payload);
+  }
+
+  @Patch(':id')
+  async updateLevel(
+    @Param('id') id: string,
+    @Body() payload: CreateLevelPayload,
+  ): Promise<LevelResponse> {
+    return this.levelService.updateLevel(id, payload);
   }
 }
