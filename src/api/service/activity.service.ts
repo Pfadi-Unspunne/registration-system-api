@@ -61,11 +61,13 @@ export class ActivityService {
 
   async createActivity(activity: CreateActivityPayload) {
     const [level, leader] = await Promise.all([
-      this.levelRepository.findByUuid(activity.LevelId),
+      activity.LevelId
+        ? this.levelRepository.findByUuid(activity.LevelId)
+        : Promise.resolve(null),
       this.leaderRepository.findByUuid(activity.leaderId),
     ]);
 
-    if (level == null) {
+    if (activity.LevelId && level == null) {
       throw new NotFoundException(
         `Level with id "${activity.LevelId}" was not found`,
       );
@@ -77,27 +79,64 @@ export class ActivityService {
       );
     }
 
-    if (leader.LevelId !== level.id) {
+    if (level && leader.LevelId !== level.id) {
       throw new BadRequestException(
         'The selected leader is not assigned to the selected level',
       );
     }
 
-    const insertedActivity =
-      await this.activityRepository.insertActivity(activity);
+    if (!activity.LevelId && !activity.participantIds?.length) {
+      throw new BadRequestException(
+        'Either LevelId or at least one participantId must be provided',
+      );
+    }
 
-    const participants = await this.participantRepository.findByLevelId(
-      insertedActivity.LevelId,
+    const participants = activity.participantIds
+      ? await Promise.all(
+          activity.participantIds.map((participantId) =>
+            this.participantRepository.findByUuid(participantId),
+          ),
+        )
+      : await this.participantRepository.findByLevelId(activity.LevelId!);
+
+    const missingParticipantIndex = participants.findIndex(
+      (participant) => participant == null,
     );
+    if (missingParticipantIndex !== -1) {
+      throw new NotFoundException(
+        `Participant with id "${activity.participantIds![missingParticipantIndex]}" was not found`,
+      );
+    }
+    const validParticipants = participants.filter(
+      (participant): participant is NonNullable<typeof participant> =>
+        participant !== null,
+    );
+
+    const insertedActivity = await this.activityRepository.insertActivity({
+      name: activity.name,
+      description: activity.description,
+      startDate: activity.startDate,
+      endDate: activity.endDate,
+      leader: {
+        connect: { id: activity.leaderId },
+      },
+      ...(activity.LevelId
+        ? {
+            level: {
+              connect: { id: activity.LevelId },
+            },
+          }
+        : {}),
+    });
 
     const participantIds: string[] = [];
 
-    for (let i = 0; i < participants.length; i++) {
+    for (let i = 0; i < validParticipants.length; i++) {
       await this.activityParticipantRepository.create(
         insertedActivity.id,
-        participants[i].id,
+        validParticipants[i].id,
       );
-      participantIds.push(participants[i].id);
+      participantIds.push(validParticipants[i].id);
     }
 
     const parents =

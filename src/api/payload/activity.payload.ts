@@ -1,5 +1,12 @@
 import { Type } from 'class-transformer';
-import { IsDate, IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import {
+  IsArray,
+  IsDate,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 
 export class CreateActivityPayload {
   @IsString()
@@ -18,9 +25,15 @@ export class CreateActivityPayload {
   @IsDate()
   endDate!: Date;
 
+  @IsOptional()
   @IsUUID()
-  LevelId!: string;
+  LevelId?: string;
 
   @IsUUID()
   leaderId!: string;
+
+  @IsOptional()
+  @IsArray()
+  @IsUUID('all', { each: true })
+  participantIds?: string[];
 }

@@ -16,7 +16,7 @@ export class ActivityRepository {
     return this.databaseService.activity.findUnique({ where: { id } });
   }
 
-  async insertActivity(activity: Prisma.ActivityUncheckedCreateInput) {
+  async insertActivity(activity: Prisma.ActivityCreateInput) {
     return this.databaseService.activity.create({
       data: activity,
     });

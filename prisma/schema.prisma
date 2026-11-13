@@ -119,8 +119,8 @@ model Activity {
   startDate   DateTime
   endDate     DateTime
 
-  LevelId String
-  level   Level  @relation(fields: [LevelId], references: [id])
+  LevelId String?
+  level   Level?  @relation(fields: [LevelId], references: [id])
 
   leaderId String
   leader   Leader @relation(fields: [leaderId], references: [id])

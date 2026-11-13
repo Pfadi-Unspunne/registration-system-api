@@ -6,6 +6,6 @@ export class ActivityResponse {
   description!: string;
   startDate!: Date;
   endDate!: Date;
-  LevelId!: string;
+  LevelId?: string | null;
   leaderId!: string;
 }
