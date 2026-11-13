@@ -16,8 +16,9 @@ export class ParticipantService {
     private readonly levelRepository: LevelRepository,
   ) {}
 
-  async listParticipants() {
-    const participants = await this.participantRepository.listParticipants();
+  async listParticipants(filterId?: string) {
+    const participants =
+      await this.participantRepository.listParticipants(filterId);
     return participants.map(({ person, ...participant }) => ({
       ...participant,
       name: person.name,

@@ -6,8 +6,15 @@ import { DatabaseService } from '../database.service';
 export class ParticipantRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async listParticipants() {
+  async listParticipants(filterId?: string) {
     return this.databaseService.participant.findMany({
+      where: filterId
+        ? {
+            participantFilters: {
+              some: { filterid: filterId },
+            },
+          }
+        : undefined,
       include: { person: true },
     });
   }

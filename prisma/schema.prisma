@@ -65,6 +65,8 @@ model Participant {
   partisipantParents PartisipantParent[]
 
   activityParticipants Activity_Participant[]
+
+  participantFilters ParticipantFilter[]
 }
 
 model PartisipantParent {
@@ -153,4 +155,25 @@ model Level {
   participants Participant[]
   activities   Activity[]
   leaders      Leader[]
+}
+
+model Filter {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  name String
+
+  participantFilters ParticipantFilter[]
+}
+
+model ParticipantFilter {
+  id        String   @id @default(dbgenerated("(UUID())"))
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
+
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  filterid      String
+  filter        Filter      @relation(fields: [filterid], references: [id])
 }
