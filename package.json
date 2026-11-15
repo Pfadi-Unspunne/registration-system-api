@@ -71,15 +71,37 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
-    "testRegex": ".*\\.spec\\.ts$",
+    "rootDir": ".",
+    "testRegex": "test/unit/.*\\.spec\\.ts$",
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1",
+      "^src/(.*)$": "<rootDir>/src/$1"
+    },
+    "collectCoverageFrom": [
+      "src/**/*.ts",
+      "!src/generated/**",
+      "!src/main.ts",
+      "!src/app.controller.ts",
+      "!src/app.module.ts",
+      "!src/app.service.ts",
+      "!src/api/controller/**",
+      "!src/api/payload/**",
+      "!src/api/response/**",
+      "!src/**/*.module.ts",
+      "!src/database/database.service.ts",
+      "!src/utils/mail/mail.module.ts",
+      "!test/**",
+      "!prisma7.config.ts"
+    ],
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/dist/",
+      "<rootDir>/src/generated/prisma/"
+    ],
     "transform": {
       ".+\\.(t|j)s$": "ts-jest"
     },
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
-    "coverageDirectory": "../coverage",
+    "coverageDirectory": "coverage",
     "testEnvironment": "node"
   }
 }
