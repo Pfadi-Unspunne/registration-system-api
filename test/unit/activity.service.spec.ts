@@ -2,6 +2,16 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import * as fsPromises from 'node:fs/promises';
 import { ActivityService } from '../../src/api/service/activity.service';
 
+jest.mock('node:fs/promises', () => {
+  const actual = jest.requireActual<typeof import('node:fs/promises')>(
+    'node:fs/promises',
+  );
+  return {
+    ...actual,
+    access: jest.fn(actual.access),
+  };
+});
+
 describe('ActivityService', () => {
   const activityRepository = {
     listActivActivities: jest.fn(),
@@ -248,9 +258,8 @@ describe('ActivityService', () => {
   });
 
   it('surfaces template lookup errors', async () => {
-    const access = jest
-      .spyOn(fsPromises, 'access')
-      .mockRejectedValue(new Error('permission denied'));
+    const access = jest.mocked(fsPromises.access);
+    access.mockRejectedValueOnce(new Error('permission denied'));
 
     await expect(
       (service as never as {
@@ -258,12 +267,14 @@ describe('ActivityService', () => {
       }).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
     ).rejects.toThrow('permission denied');
 
-    access.mockRejectedValue(Object.assign(new Error('missing'), { code: 'ENOENT' }));
+    access.mockRejectedValue(
+      Object.assign(new Error('missing'), { code: 'ENOENT' }),
+    );
     await expect(
       (service as never as {
         renderInvitationTemplate: (values: Record<string, string>) => Promise<string>;
       }).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
     ).rejects.toThrow('Activity invitation email template was not found');
-    access.mockRestore();
+    access.mockReset();
   });
 });
