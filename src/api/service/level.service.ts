@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { LevelRepository } from 'src/database/repository/level.repository';
 import { CreateLevelPayload } from 'src/api/payload/level.payload';
-import { Level } from 'generated/prisma/browser';
+import { Level } from '../../generated/prisma/browser';
 
 @Injectable()
 export class LevelService {

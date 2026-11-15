@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import type { Prisma } from '../../../generated/prisma/client';
+import type { Prisma } from '../../generated/prisma/client';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
 import { LevelRepository } from 'src/database/repository/level.repository';
