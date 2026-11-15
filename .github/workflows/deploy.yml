@@ -38,11 +38,28 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push migration image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: migrate
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: |
+            ${{ steps.meta.outputs.image }}:migrate-latest
+            ${{ steps.meta.outputs.image }}:migrate-${{ steps.meta.outputs.tag }}
+
+      - name: Build and push app image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           tags: |
             ${{ steps.meta.outputs.image }}:latest
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
@@ -59,14 +76,29 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           port: ${{ secrets.SERVER_PORT || 22 }}
           script: |
+            set -e
+            IMAGE="${{ needs.build-and-push.outputs.image_name }}"
+            TAG="${{ needs.build-and-push.outputs.image_tag }}"
+            ENV_FILE="/home/${{ secrets.SERVER_USER }}/app/.env"
+
             echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker pull ${{ needs.build-and-push.outputs.image_name }}:${{ needs.build-and-push.outputs.image_tag }}
+            docker pull "$IMAGE:migrate-$TAG"
+            docker pull "$IMAGE:$TAG"
+
+            # Apply pending migrations; the deploy aborts here if they fail,
+            # leaving the currently running app untouched.
+            # Host network so localhost:3306 in DATABASE_URL reaches MariaDB on the server.
+            docker run --rm \
+              --network host \
+              --env-file "$ENV_FILE" \
+              "$IMAGE:migrate-$TAG"
+
             docker stop nest-app || true
             docker rm nest-app || true
             docker run -d \
               --name nest-app \
               --restart unless-stopped \
-              -p 3000:3000 \
-              --env-file /home/${{ secrets.SERVER_USER }}/app/.env \
-              ${{ needs.build-and-push.outputs.image_name }}:${{ needs.build-and-push.outputs.image_tag }}
+              --network host \
+              --env-file "$ENV_FILE" \
+              "$IMAGE:$TAG"
             docker image prune -f
