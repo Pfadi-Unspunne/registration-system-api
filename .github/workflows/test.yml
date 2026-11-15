@@ -1,0 +1,16 @@
+name: Test
+
+on: [push] 
+
+jobs: 
+  test: 
+    runs-on: ubuntu-latest
+    permisions: 
+      contents: read
+    steps: 
+      - uses: action/checkout@v4
+
+      - name: Run tests
+        id: meta
+        run: "npm test"
+
