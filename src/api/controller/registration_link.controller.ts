@@ -24,6 +24,7 @@ export class RegistrationLinkController {
     return this.registrationLinkService.registerParticipand(
       payload.participandId,
       payload.activityId,
+      payload.registrationLink,
       payload.register,
     );
   }

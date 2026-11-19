@@ -20,7 +20,7 @@ request:
     token: "{{authToken}}"
   variables:
     - name: base_url
-      value: http://localhost:3000
+      value: https://registration.unspunne.nuntilus.ch/api
 bundled: false
 extensions:
   bruno:

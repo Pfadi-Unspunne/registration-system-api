@@ -11,6 +11,9 @@ export class RegisterParticipandPayload {
   @IsUUID()
   activityId!: string;
 
+  @IsUUID()
+  registrationLink!: string;
+
   @IsBoolean()
   register!: boolean;
 }
