@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { RegistrationLinkService } from '../../src/api/service/registration_link.service';
 
 describe('RegistrationLinkService', () => {
@@ -115,6 +115,10 @@ describe('RegistrationLinkService', () => {
   it('updates a participant registration after validating the relationship', async () => {
     participantRepository.findByUuid.mockResolvedValue({ id: 'participant-1' });
     activityRepository.findByUuid.mockResolvedValue({ id: 'activity-1' });
+    registrationLinkRepository.findByUuid.mockResolvedValue({
+      id: 'link-1',
+      activityId: 'activity-1',
+    });
     activityParticipantRepository.findByActivityAndParticipant.mockResolvedValue(
       { activityId: 'activity-1', participandId: 'participant-1' },
     );
@@ -123,10 +127,42 @@ describe('RegistrationLinkService', () => {
     });
 
     await expect(
-      service.registerParticipand('participant-1', 'activity-1', false),
+      service.registerParticipand(
+        'participant-1',
+        'activity-1',
+        'link-1',
+        false,
+      ),
     ).resolves.toEqual({ registerd: false });
+    expect(registrationLinkRepository.findByUuid).toHaveBeenCalledWith(
+      'link-1',
+    );
     expect(
       activityParticipantRepository.updateRegistration,
     ).toHaveBeenCalledWith('activity-1', 'participant-1', false);
+  });
+
+  it('rejects registration with a missing or mismatched registration link', async () => {
+    participantRepository.findByUuid.mockResolvedValue({ id: 'participant-1' });
+    activityRepository.findByUuid.mockResolvedValue({ id: 'activity-1' });
+    activityParticipantRepository.findByActivityAndParticipant.mockResolvedValue(
+      { activityId: 'activity-1', participandId: 'participant-1' },
+    );
+
+    registrationLinkRepository.findByUuid.mockResolvedValue(null);
+    await expect(
+      service.registerParticipand('participant-1', 'activity-1', 'link-1', true),
+    ).rejects.toBeInstanceOf(NotFoundException);
+
+    registrationLinkRepository.findByUuid.mockResolvedValue({
+      id: 'link-1',
+      activityId: 'other-activity',
+    });
+    await expect(
+      service.registerParticipand('participant-1', 'activity-1', 'link-1', true),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(
+      activityParticipantRepository.updateRegistration,
+    ).not.toHaveBeenCalled();
   });
 });
