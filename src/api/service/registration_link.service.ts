@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { RegistrationLinkRepository } from 'src/database/repository/registration_link.repository';
 import { ActivityRepository } from 'src/database/repository/activity.repository';
 import { ActivityParticipantRepository } from 'src/database/repository/activity_participant.repository';
@@ -14,7 +18,7 @@ export class RegistrationLinkService {
     private readonly activityParticipantRepository: ActivityParticipantRepository,
     private readonly parentRepository: ParentRepository,
     private readonly participantRepository: ParticipantRepository,
-  ) {}
+  ) { }
 
   async createRegistrationLink(parentId: string, activityId: string) {
     const parent = await this.parentRepository.findByUuid(parentId);
@@ -90,6 +94,7 @@ export class RegistrationLinkService {
   async registerParticipand(
     participandId: string,
     activityId: string,
+    registrationLinkId: string,
     register: boolean,
   ) {
     const participand =
@@ -107,11 +112,29 @@ export class RegistrationLinkService {
       throw new NotFoundException(`No Activity with id ${activityId} found`);
     }
 
+    const registrationLink =
+      await this.registrationLinkRepository.findByUuid(registrationLinkId);
+
+    if (registrationLink == null) {
+      throw new NotFoundException('no such registration Link found');
+    }
+
     const activityParticipant =
       await this.activityParticipantRepository.findByActivityAndParticipant(
         activityId,
         participandId,
       );
+
+    if (activityParticipant == null) {
+      throw new NotFoundException('No such activity found');
+    }
+
+    if (
+      registrationLink.activityId != activityId ||
+      activityParticipant.participandId != participandId
+    ) {
+      throw new UnauthorizedException('You are not alowed to do this action');
+    }
 
     if (activityParticipant == null) {
       throw new NotFoundException(
