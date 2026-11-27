@@ -35,8 +35,15 @@ model User {
   username String @unique
   password String
 
+  role Role @default(USER)
+
   personId String @unique
   person   Person @relation(fields: [personId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  USER
 }
 
 model RegistrationLink {

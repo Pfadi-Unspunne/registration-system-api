@@ -3,7 +3,6 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule } from 'src/config/config.module';
 import { ConfigService } from 'src/config/config.service';
 import { MailModule } from 'src/utils/mail/mail.module';
-import { AuthGuard } from 'src/api/auth.guard';
 import { ActivityService } from './activity.service';
 import { AuthService } from './auth.service';
 import { LeaderService } from './leader.service';
@@ -40,7 +39,7 @@ const services = [
       }),
     }),
   ],
-  providers: [...services, AuthGuard],
-  exports: [...services, AuthGuard, JwtModule],
+  providers: services,
+  exports: [...services, JwtModule],
 })
-export class ServiceModule {}
+export class ServiceModule { }

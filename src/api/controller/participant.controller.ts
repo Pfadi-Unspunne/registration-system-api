@@ -14,12 +14,13 @@ import {
   UpateParticpantPayload,
 } from 'src/api/payload/participant.payload';
 import { ParticipantResponse } from 'src/api/response/participant.response';
-import { AuthGuard } from 'src/api/auth.guard';
+import { AuthGuard } from '../guard/auth.guard';
+import { AdminGuard } from '../guard/admin.guard';
 
 @Controller('participant')
 @UseGuards(AuthGuard)
 export class ParticipantController {
-  constructor(private readonly participantService: ParticipantService) {}
+  constructor(private readonly participantService: ParticipantService) { }
 
   @Get()
   async listParticipadts(
@@ -28,6 +29,7 @@ export class ParticipantController {
     return this.participantService.listParticipants(filterId);
   }
 
+  @UseGuards(AdminGuard)
   @Post()
   async insertParticipant(
     @Body() payload: CreateParticipantPayload,
@@ -35,6 +37,7 @@ export class ParticipantController {
     return this.participantService.insertParticipant(payload);
   }
 
+  @UseGuards(AdminGuard)
   @Patch('/:id')
   async patchParticipant(
     @Param() params: { id: string },

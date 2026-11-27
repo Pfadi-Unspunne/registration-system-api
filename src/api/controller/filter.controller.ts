@@ -7,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from '../auth.guard';
+import { AuthGuard } from '../guard/auth.guard';
 import { FilterService } from '../service/filter.service';
 import { CreateFilterPayload } from '../payload/filter.payload';
 

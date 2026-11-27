@@ -1,5 +1,5 @@
 import { UnauthorizedException } from '@nestjs/common';
-import { AuthGuard } from '../../src/api/auth.guard';
+import { AuthGuard } from '../../src/api/guard/auth.guard';
 
 describe('AuthGuard', () => {
   const jwtService = { verifyAsync: jest.fn() };
@@ -7,6 +7,11 @@ describe('AuthGuard', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it('rejects requests without a token', async () => {

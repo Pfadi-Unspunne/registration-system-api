@@ -8,6 +8,7 @@ import { UserRepository } from 'src/database/repository/user.repository';
 import * as bcrypt from 'bcrypt';
 import { LeaderRepository } from 'src/database/repository/leader.repository';
 import { LoginResponse } from 'src/api/response/login.response';
+import { Role } from 'src/generated/prisma/enums';
 
 @Injectable()
 export class AuthService {
@@ -15,9 +16,14 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly userRepository: UserRepository,
     private readonly leaderRepository: LeaderRepository,
-  ) {}
+  ) { }
 
-  async createUser(username: string, password: string, leaderId: string) {
+  async createUser(
+    username: string,
+    password: string,
+    leaderId: string,
+    role: Role,
+  ) {
     if (await this.userRepository.findUserByUsername(username)) {
       throw new BadRequestException(
         `User with username: ${username} alredy exists`,
@@ -30,6 +36,7 @@ export class AuthService {
     const salt = await bcrypt.genSalt();
     const hashedPassword: string = await bcrypt.hash(password, salt);
     return this.userRepository.createUser({
+      role: role,
       username,
       password: hashedPassword,
       person: {
@@ -58,6 +65,7 @@ export class AuthService {
       sub: user.id,
       leaderId,
       token: token,
+      role: user.role,
     };
   }
 
