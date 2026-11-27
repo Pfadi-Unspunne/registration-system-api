@@ -1,6 +1,7 @@
 import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from '../../src/api/service/auth.service';
+import { Role } from '../../src/generated/prisma/enums';
 
 describe('AuthService', () => {
   const jwtService = { signAsync: jest.fn() };
@@ -29,27 +30,31 @@ describe('AuthService', () => {
     userRepository.createUser.mockResolvedValue({ id: 'user-1' });
 
     await expect(
-      service.createUser('leader@example.com', 'password', 'leader-1'),
+      service.createUser(
+        'leader@example.com',
+        'password',
+        'leader-1',
+        Role.USER,
+      ),
     ).resolves.toEqual({ id: 'user-1' });
 
     const data = userRepository.createUser.mock.calls[0][0];
     expect(data.username).toBe('leader@example.com');
+    expect(data.role).toBe(Role.USER);
     expect(data.person).toEqual({ connect: { id: 'person-1' } });
-    await expect(bcrypt.compare('password', data.password)).resolves.toBe(
-      true,
-    );
+    await expect(bcrypt.compare('password', data.password)).resolves.toBe(true);
   });
 
   it('rejects duplicate usernames and missing leaders', async () => {
     userRepository.findUserByUsername.mockResolvedValue({ id: 'existing' });
     await expect(
-      service.createUser('existing', 'password', 'leader-1'),
+      service.createUser('existing', 'password', 'leader-1', Role.USER),
     ).rejects.toBeInstanceOf(BadRequestException);
 
     userRepository.findUserByUsername.mockResolvedValue(null);
     leaderRepository.findByUuid.mockResolvedValue(null);
     await expect(
-      service.createUser('new', 'password', 'leader-1'),
+      service.createUser('new', 'password', 'leader-1', Role.USER),
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 

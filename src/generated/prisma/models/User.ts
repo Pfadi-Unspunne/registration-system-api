@@ -30,6 +30,7 @@ export type UserMinAggregateOutputType = {
   updatedAt: Date | null
   username: string | null
   password: string | null
+  role: $Enums.Role | null
   personId: string | null
 }
 
@@ -39,6 +40,7 @@ export type UserMaxAggregateOutputType = {
   updatedAt: Date | null
   username: string | null
   password: string | null
+  role: $Enums.Role | null
   personId: string | null
 }
 
@@ -48,6 +50,7 @@ export type UserCountAggregateOutputType = {
   updatedAt: number
   username: number
   password: number
+  role: number
   personId: number
   _all: number
 }
@@ -59,6 +62,7 @@ export type UserMinAggregateInputType = {
   updatedAt?: true
   username?: true
   password?: true
+  role?: true
   personId?: true
 }
 
@@ -68,6 +72,7 @@ export type UserMaxAggregateInputType = {
   updatedAt?: true
   username?: true
   password?: true
+  role?: true
   personId?: true
 }
 
@@ -77,6 +82,7 @@ export type UserCountAggregateInputType = {
   updatedAt?: true
   username?: true
   password?: true
+  role?: true
   personId?: true
   _all?: true
 }
@@ -159,6 +165,7 @@ export type UserGroupByOutputType = {
   updatedAt: Date
   username: string
   password: string
+  role: $Enums.Role
   personId: string
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
@@ -189,6 +196,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   username?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   personId?: Prisma.StringFilter<"User"> | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
 }
@@ -199,6 +207,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   personId?: Prisma.SortOrder
   person?: Prisma.PersonOrderByWithRelationInput
   _relevance?: Prisma.UserOrderByRelevanceInput
@@ -214,6 +223,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   password?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
 }, "id" | "username" | "personId">
 
@@ -223,6 +233,7 @@ export type UserOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   personId?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -238,6 +249,7 @@ export type UserScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
+  role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   personId?: Prisma.StringWithAggregatesFilter<"User"> | string
 }
 
@@ -247,6 +259,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   username: string
   password: string
+  role?: $Enums.Role
   person: Prisma.PersonCreateNestedOneWithoutUserInput
 }
 
@@ -256,6 +269,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   username: string
   password: string
+  role?: $Enums.Role
   personId: string
 }
 
@@ -265,6 +279,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   person?: Prisma.PersonUpdateOneRequiredWithoutUserNestedInput
 }
 
@@ -274,6 +289,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   personId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -283,6 +299,7 @@ export type UserCreateManyInput = {
   updatedAt?: Date | string
   username: string
   password: string
+  role?: $Enums.Role
   personId: string
 }
 
@@ -292,6 +309,7 @@ export type UserUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -300,6 +318,7 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   personId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -320,6 +339,7 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   personId?: Prisma.SortOrder
 }
 
@@ -329,6 +349,7 @@ export type UserMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   personId?: Prisma.SortOrder
 }
 
@@ -338,6 +359,7 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  role?: Prisma.SortOrder
   personId?: Prisma.SortOrder
 }
 
@@ -373,12 +395,17 @@ export type UserUncheckedUpdateOneWithoutPersonNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPersonInput, Prisma.UserUpdateWithoutPersonInput>, Prisma.UserUncheckedUpdateWithoutPersonInput>
 }
 
+export type EnumRoleFieldUpdateOperationsInput = {
+  set?: $Enums.Role
+}
+
 export type UserCreateWithoutPersonInput = {
   id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   username: string
   password: string
+  role?: $Enums.Role
 }
 
 export type UserUncheckedCreateWithoutPersonInput = {
@@ -387,6 +414,7 @@ export type UserUncheckedCreateWithoutPersonInput = {
   updatedAt?: Date | string
   username: string
   password: string
+  role?: $Enums.Role
 }
 
 export type UserCreateOrConnectWithoutPersonInput = {
@@ -411,6 +439,7 @@ export type UserUpdateWithoutPersonInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 export type UserUncheckedUpdateWithoutPersonInput = {
@@ -419,6 +448,7 @@ export type UserUncheckedUpdateWithoutPersonInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 
@@ -429,6 +459,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   username?: boolean
   password?: boolean
+  role?: boolean
   personId?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -441,10 +472,11 @@ export type UserSelectScalar = {
   updatedAt?: boolean
   username?: boolean
   password?: boolean
+  role?: boolean
   personId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "password" | "personId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "password" | "role" | "personId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
 }
@@ -460,6 +492,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     updatedAt: Date
     username: string
     password: string
+    role: $Enums.Role
     personId: string
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -836,6 +869,7 @@ export interface UserFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
+  readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly personId: Prisma.FieldRef<"User", 'String'>
 }
     

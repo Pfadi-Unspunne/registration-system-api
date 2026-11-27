@@ -3,7 +3,7 @@ import { ActivityService } from 'src/api/service/activity.service';
 import { CreateActivityPayload } from 'src/api/payload/activity.payload';
 import { ActivityResponse } from 'src/api/response/activity.response';
 import { ParticipantResponse } from 'src/api/response/participant.response';
-import { AuthGuard } from 'src/api/auth.guard';
+import { AuthGuard } from '../guard/auth.guard';
 
 @Controller('activity')
 @UseGuards(AuthGuard)

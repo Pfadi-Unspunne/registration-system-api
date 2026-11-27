@@ -4,11 +4,17 @@ import { DatabaseService } from '../database.service';
 
 @Injectable()
 export class UserRepository {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(private readonly databaseService: DatabaseService) { }
 
+  async findByUuid(id: string) {
+    return this.databaseService.user.findUnique({
+      where: { id },
+    });
+  }
   async createUser(user: Prisma.UserCreateInput) {
     return this.databaseService.user.create({ data: user });
   }
+
   async findUserByUsername(username: string) {
     return this.databaseService.user.findUnique({
       where: { username },

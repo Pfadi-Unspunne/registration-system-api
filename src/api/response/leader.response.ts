@@ -1,3 +1,5 @@
+import { Role } from 'src/generated/prisma/enums';
+
 export class LeaderResponse {
   id!: string;
   createdAt!: Date;
@@ -7,4 +9,5 @@ export class LeaderResponse {
   scoutsName!: string;
   email!: string;
   LevelId!: string;
+  role!: Role | null;
 }
