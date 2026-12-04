@@ -21,4 +21,24 @@ export class ActivityRepository {
       data: activity,
     });
   }
+
+  async updateActivity(id: string, activity: Prisma.ActivityUpdateInput) {
+    return this.databaseService.activity.update({
+      where: { id },
+      data: activity,
+    });
+  }
+
+  /** Deletes the activity with its registration links and participant entries. */
+  async deleteActivity(id: string) {
+    await this.databaseService.$transaction([
+      this.databaseService.registrationLink.deleteMany({
+        where: { activityId: id },
+      }),
+      this.databaseService.activity_Participant.deleteMany({
+        where: { activityId: id },
+      }),
+      this.databaseService.activity.delete({ where: { id } }),
+    ]);
+  }
 }

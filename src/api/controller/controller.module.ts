@@ -8,6 +8,7 @@ import { ParticipantController } from './participant.controller';
 import { RegistrationLinkController } from './registration_link.controller';
 import { ServiceModule } from '../service/service.module';
 import { FilterController } from './filter.controller';
+import { UserController } from './user.controller';
 import { RepositoryModule } from 'src/database/repository/repository.module';
 
 @Module({
@@ -21,6 +22,7 @@ import { RepositoryModule } from 'src/database/repository/repository.module';
     ParticipantController,
     RegistrationLinkController,
     FilterController,
+    UserController,
   ],
 })
 export class ControllerModule {}

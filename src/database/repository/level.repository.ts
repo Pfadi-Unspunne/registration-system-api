@@ -24,4 +24,19 @@ export class LevelRepository {
       data: level,
     });
   }
+
+  async findByUuidWithUsage(id: string) {
+    return this.databaseService.level.findUnique({
+      where: { id },
+      include: {
+        _count: {
+          select: { participants: true, leaders: true, activities: true },
+        },
+      },
+    });
+  }
+
+  async deleteLevel(id: string) {
+    return this.databaseService.level.delete({ where: { id } });
+  }
 }

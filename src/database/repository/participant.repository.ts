@@ -55,6 +55,23 @@ export class ParticipantRepository {
     });
   }
 
+  /** Deletes the participant, every row linking to it, and its person record. */
+  async deleteParticipant(id: string, personId: string) {
+    await this.databaseService.$transaction([
+      this.databaseService.partisipantParent.deleteMany({
+        where: { participantId: id },
+      }),
+      this.databaseService.activity_Participant.deleteMany({
+        where: { participandId: id },
+      }),
+      this.databaseService.participantFilter.deleteMany({
+        where: { participantId: id },
+      }),
+      this.databaseService.participant.delete({ where: { id } }),
+      this.databaseService.person.delete({ where: { id: personId } }),
+    ]);
+  }
+
   async insertParticipantParent(participantId: string, parentId: string) {
     return this.databaseService.partisipantParent.create({
       data: {

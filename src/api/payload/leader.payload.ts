@@ -5,7 +5,6 @@ import {
   IsOptional,
   IsString,
   IsUUID,
-  MinLength,
 } from 'class-validator';
 import { Role } from 'src/generated/prisma/enums';
 
@@ -27,11 +26,6 @@ export class CreateLeaderPayload {
 
   @IsUUID()
   LevelId!: string;
-
-  @IsString()
-  @IsNotEmpty()
-  @MinLength(13)
-  password!: string;
 
   @IsEnum(Role)
   @IsOptional()

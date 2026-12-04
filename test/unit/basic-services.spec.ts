@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { FilterService } from '../../src/api/service/filter.service';
 import { LevelService } from '../../src/api/service/level.service';
 import { ParentService } from '../../src/api/service/parent.service';
@@ -34,6 +34,55 @@ describe('basic services', () => {
         email: 'b@example.com',
       }),
     ).resolves.toMatchObject({ id: 'parent-2', name: 'New' });
+  });
+
+  describe('ParentService.deleteParent', () => {
+    const setup = () => {
+      const repository = {
+        findByUuidWithUsage: jest.fn(),
+        deleteParent: jest.fn(),
+      };
+      return { repository, service: new ParentService(repository as never) };
+    };
+
+    it('rejects a missing parent', async () => {
+      const { repository, service } = setup();
+      repository.findByUuidWithUsage.mockResolvedValue(null);
+
+      await expect(service.deleteParent('missing')).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+      expect(repository.deleteParent).not.toHaveBeenCalled();
+    });
+
+    it('refuses to delete a parent that still has children', async () => {
+      const { repository, service } = setup();
+      repository.findByUuidWithUsage.mockResolvedValue({
+        id: 'parent-1',
+        personId: 'person-1',
+        _count: { partisipantParents: 2 },
+      });
+
+      await expect(service.deleteParent('parent-1')).rejects.toBeInstanceOf(
+        ConflictException,
+      );
+      expect(repository.deleteParent).not.toHaveBeenCalled();
+    });
+
+    it('deletes a parent without children', async () => {
+      const { repository, service } = setup();
+      repository.findByUuidWithUsage.mockResolvedValue({
+        id: 'parent-1',
+        personId: 'person-1',
+        _count: { partisipantParents: 0 },
+      });
+
+      await service.deleteParent('parent-1');
+      expect(repository.deleteParent).toHaveBeenCalledWith(
+        'parent-1',
+        'person-1',
+      );
+    });
   });
 
   it('updates an existing level and rejects missing levels', async () => {

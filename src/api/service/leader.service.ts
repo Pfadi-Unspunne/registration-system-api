@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { LeaderRepository } from 'src/database/repository/leader.repository';
 import {
   CreateLeaderPayload,
@@ -30,26 +34,30 @@ export class LeaderService {
         `Level with id "${payload.LevelId}" was not found`,
       );
     }
-    const { password, ...leaderPayload } = payload;
     const insertedLeader = await this.leaderRepository.insertLeader({
-      scoutsName: leaderPayload.scoutsName,
+      scoutsName: payload.scoutsName,
       level: {
-        connect: { id: leaderPayload.LevelId },
+        connect: { id: payload.LevelId },
       },
       person: {
         create: {
-          name: leaderPayload.name,
-          lastName: leaderPayload.lastName,
-          email: leaderPayload.email,
+          name: payload.name,
+          lastName: payload.lastName,
+          email: payload.email,
         },
       },
     });
 
     const user = await this.authService.createUser(
       payload.email,
-      password,
       insertedLeader.id,
       payload.role ?? Role.USER,
+    );
+
+    await this.authService.sendSignupInvite(
+      user.id,
+      payload.email,
+      payload.name,
     );
 
     // The user is created after the leader, so the inserted leader has none yet.
@@ -96,6 +104,18 @@ export class LeaderService {
       updateData,
     );
     return toLeaderResponse(updatedLeader);
+  }
+
+  async deleteLeader(id: string, currentUserId: string): Promise<void> {
+    const leader = await this.leaderRepository.findByUuid(id);
+    if (leader == null) {
+      throw new NotFoundException(`Leader with id "${id}" was not found`);
+    }
+    if (leader.person.user?.id === currentUserId) {
+      throw new BadRequestException('You cannot delete your own account');
+    }
+
+    await this.leaderRepository.deleteLeader(id, leader.personId);
   }
 }
 

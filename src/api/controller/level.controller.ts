@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
@@ -38,5 +41,12 @@ export class LevelController {
     @Body() payload: CreateLevelPayload,
   ): Promise<LevelResponse> {
     return this.levelService.updateLevel(id, payload);
+  }
+
+  @UseGuards(AdminGuard)
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteLevel(@Param('id') id: string): Promise<void> {
+    return this.levelService.deleteLevel(id);
   }
 }

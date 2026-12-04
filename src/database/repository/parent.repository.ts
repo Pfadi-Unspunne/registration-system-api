@@ -19,6 +19,13 @@ export class ParentRepository {
     });
   }
 
+  async findByUuidWithUsage(id: string) {
+    return this.databaseService.parent.findUnique({
+      where: { id },
+      include: { _count: { select: { partisipantParents: true } } },
+    });
+  }
+
   async findByParticipantIds(participantIds: string[]) {
     return this.databaseService.parent.findMany({
       where: {
@@ -35,5 +42,23 @@ export class ParentRepository {
       data: parent,
       include: { person: true },
     });
+  }
+
+  async updateParent(id: string, parent: Prisma.ParentUpdateInput) {
+    return this.databaseService.parent.update({
+      where: { id },
+      data: parent,
+      include: { person: true },
+    });
+  }
+
+  async deleteParent(id: string, personId: string) {
+    await this.databaseService.$transaction([
+      this.databaseService.registrationLink.deleteMany({
+        where: { parentId: id },
+      }),
+      this.databaseService.parent.delete({ where: { id } }),
+      this.databaseService.person.delete({ where: { id: personId } }),
+    ]);
   }
 }

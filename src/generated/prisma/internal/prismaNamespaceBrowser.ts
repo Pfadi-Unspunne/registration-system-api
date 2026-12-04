@@ -156,7 +156,8 @@ export const LeaderScalarFieldEnum = {
   updatedAt: 'updatedAt',
   personId: 'personId',
   scoutsName: 'scoutsName',
-  LevelId: 'LevelId'
+  LevelId: 'LevelId',
+  deletedAt: 'deletedAt'
 } as const
 
 export type LeaderScalarFieldEnum = (typeof LeaderScalarFieldEnum)[keyof typeof LeaderScalarFieldEnum]
@@ -238,6 +239,14 @@ export const PersonOrderByRelevanceFieldEnum = {
 export type PersonOrderByRelevanceFieldEnum = (typeof PersonOrderByRelevanceFieldEnum)[keyof typeof PersonOrderByRelevanceFieldEnum]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const UserOrderByRelevanceFieldEnum = {
   id: 'id',
   username: 'username',
@@ -292,14 +301,6 @@ export const LeaderOrderByRelevanceFieldEnum = {
 } as const
 
 export type LeaderOrderByRelevanceFieldEnum = (typeof LeaderOrderByRelevanceFieldEnum)[keyof typeof LeaderOrderByRelevanceFieldEnum]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const ActivityOrderByRelevanceFieldEnum = {

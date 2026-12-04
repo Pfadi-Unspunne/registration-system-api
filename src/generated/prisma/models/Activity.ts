@@ -489,10 +489,6 @@ export type ActivityUncheckedUpdateManyWithoutLeaderNestedInput = {
   deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type ActivityCreateNestedOneWithoutActivityParticipantsInput = {
   create?: Prisma.XOR<Prisma.ActivityCreateWithoutActivityParticipantsInput, Prisma.ActivityUncheckedCreateWithoutActivityParticipantsInput>
   connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutActivityParticipantsInput

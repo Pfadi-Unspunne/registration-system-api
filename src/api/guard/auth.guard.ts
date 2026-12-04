@@ -12,7 +12,7 @@ interface TokenPayload {
   username: string;
 }
 
-type AuthenticatedRequest = Request & {
+export type AuthenticatedRequest = Request & {
   user: {
     userId: string;
     username: string;

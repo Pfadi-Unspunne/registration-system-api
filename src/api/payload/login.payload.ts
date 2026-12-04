@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsString, MinLength } from 'class-validator';
 
 export class LoginPayload {
   @IsString()
@@ -7,5 +7,16 @@ export class LoginPayload {
 
   @IsString()
   @IsNotEmpty()
+  password!: string;
+}
+
+export class CreateLoginPayload {
+  @IsString()
+  @IsNotEmpty()
+  token!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(13)
   password!: string;
 }

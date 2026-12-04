@@ -13,7 +13,11 @@ import { ParentRepository } from 'src/database/repository/parent.repository';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { MailService } from 'src/utils/mail/mail.service';
 import { RegistrationLinkService } from 'src/api/service/registration_link.service';
-import { CreateActivityPayload } from 'src/api/payload/activity.payload';
+import {
+  CreateActivityPayload,
+  UpdateActivityPayload,
+} from 'src/api/payload/activity.payload';
+import type { Prisma } from 'src/generated/prisma/client';
 import { ConfigService } from 'src/config/config.service';
 
 @Injectable()
@@ -176,6 +180,38 @@ export class ActivityService {
     }
 
     return insertedActivity;
+  }
+
+  async updateActivity(id: string, payload: UpdateActivityPayload) {
+    const activity = await this.activityRepository.findByUuid(id);
+    if (activity == null) {
+      throw new NotFoundException(`No Activity with the id ${id} found`);
+    }
+
+    const startDate = payload.startDate ?? activity.startDate;
+    const endDate = payload.endDate ?? activity.endDate;
+    if (startDate > endDate) {
+      throw new BadRequestException('startDate must be before endDate');
+    }
+
+    const updateData: Prisma.ActivityUpdateInput = {};
+    if (payload.name != null) updateData.name = payload.name;
+    if (payload.description != null) {
+      updateData.description = payload.description;
+    }
+    if (payload.startDate != null) updateData.startDate = payload.startDate;
+    if (payload.endDate != null) updateData.endDate = payload.endDate;
+
+    return this.activityRepository.updateActivity(id, updateData);
+  }
+
+  async deleteActivity(id: string): Promise<void> {
+    const activity = await this.activityRepository.findByUuid(id);
+    if (activity == null) {
+      throw new NotFoundException(`No Activity with the id ${id} found`);
+    }
+
+    await this.activityRepository.deleteActivity(id);
   }
 
   private async renderInvitationTemplate(

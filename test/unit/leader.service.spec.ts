@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { LeaderService } from '../../src/api/service/leader.service';
 import { Role } from '../../src/generated/prisma/enums';
 
@@ -7,12 +7,14 @@ describe('LeaderService', () => {
     insertLeader: jest.fn(),
     findByUuid: jest.fn(),
     updateLeader: jest.fn(),
+    deleteLeader: jest.fn(),
   };
   const levelRepository = {
     findByUuid: jest.fn(),
   };
   const authService = {
     createUser: jest.fn(),
+    sendSignupInvite: jest.fn(),
   };
   let service: LeaderService;
 
@@ -22,7 +24,6 @@ describe('LeaderService', () => {
     scoutsName: 'Max Wolf',
     email: 'max@example.com',
     LevelId: 'level-1',
-    password: 'a-very-secure-password',
   };
 
   beforeEach(() => {
@@ -83,9 +84,13 @@ describe('LeaderService', () => {
     });
     expect(authService.createUser).toHaveBeenCalledWith(
       'max@example.com',
-      'a-very-secure-password',
       'leader-1',
       Role.USER,
+    );
+    expect(authService.sendSignupInvite).toHaveBeenCalledWith(
+      'user-1',
+      'max@example.com',
+      'Max',
     );
   });
 
@@ -95,12 +100,15 @@ describe('LeaderService', () => {
       id: 'leader-1',
       person: { name: 'Max', lastName: 'Mustermann', email: 'max@example.com' },
     });
+    authService.createUser.mockResolvedValue({
+      id: 'user-1',
+      role: Role.ADMIN,
+    });
 
     await service.insertLeader({ ...payload, role: Role.ADMIN });
 
     expect(authService.createUser).toHaveBeenCalledWith(
       'max@example.com',
-      'a-very-secure-password',
       'leader-1',
       Role.ADMIN,
     );
@@ -190,6 +198,45 @@ describe('LeaderService', () => {
       expect(leaderRepository.updateLeader).toHaveBeenCalledWith('leader-1', {
         scoutsName: 'Max Bär',
       });
+    });
+  });
+
+  describe('deleteLeader', () => {
+    it('rejects an unknown leader', async () => {
+      leaderRepository.findByUuid.mockResolvedValue(null);
+
+      await expect(
+        service.deleteLeader('leader-1', 'user-2'),
+      ).rejects.toBeInstanceOf(NotFoundException);
+      expect(leaderRepository.deleteLeader).not.toHaveBeenCalled();
+    });
+
+    it('rejects deleting your own account', async () => {
+      leaderRepository.findByUuid.mockResolvedValue({
+        id: 'leader-1',
+        personId: 'person-1',
+        person: { user: { id: 'user-1' } },
+      });
+
+      await expect(
+        service.deleteLeader('leader-1', 'user-1'),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(leaderRepository.deleteLeader).not.toHaveBeenCalled();
+    });
+
+    it('deletes the leader through the repository', async () => {
+      leaderRepository.findByUuid.mockResolvedValue({
+        id: 'leader-1',
+        personId: 'person-1',
+        person: { user: { id: 'user-1' } },
+      });
+
+      await service.deleteLeader('leader-1', 'user-2');
+
+      expect(leaderRepository.deleteLeader).toHaveBeenCalledWith(
+        'leader-1',
+        'person-1',
+      );
     });
   });
 });

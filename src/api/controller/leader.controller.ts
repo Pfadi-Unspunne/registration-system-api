@@ -1,10 +1,14 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { LeaderService } from 'src/api/service/leader.service';
@@ -13,7 +17,7 @@ import {
   UpdateLeaderPayload,
 } from 'src/api/payload/leader.payload';
 import { LeaderResponse } from 'src/api/response/leader.response';
-import { AuthGuard } from '../guard/auth.guard';
+import { AuthGuard, type AuthenticatedRequest } from '../guard/auth.guard';
 import { AdminGuard } from '../guard/admin.guard';
 
 @Controller('leader')
@@ -38,5 +42,14 @@ export class LeaderController {
     @Body() payload: UpdateLeaderPayload,
   ): Promise<LeaderResponse> {
     return this.leaderService.updateLeader(id, payload);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteLeader(
+    @Param('id') id: string,
+    @Req() request: AuthenticatedRequest,
+  ): Promise<void> {
+    return this.leaderService.deleteLeader(id, request.user.userId);
   }
 }

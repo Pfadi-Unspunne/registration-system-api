@@ -76,6 +76,18 @@ export class ParticipantService {
     };
   }
 
+  async deleteParticipant(id: string): Promise<void> {
+    const participant = await this.participantRepository.findByUuid(id);
+    if (participant == null) {
+      throw new NotFoundException(`No participant with id: ${id} found`);
+    }
+
+    await this.participantRepository.deleteParticipant(
+      id,
+      participant.personId,
+    );
+  }
+
   async updateParticipant(id: string, payload: UpateParticpantPayload) {
     const foundParticipant = await this.participantRepository.findByUuid(id);
     if (foundParticipant == null) {

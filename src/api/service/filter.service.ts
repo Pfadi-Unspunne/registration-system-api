@@ -13,6 +13,15 @@ export class FilterService {
     return this.filterRepository.insertFilter(filter, participantIds);
   }
 
+  async deleteFilter(id: string): Promise<void> {
+    const filter = await this.filterRepository.findByUuid(id);
+    if (filter == null) {
+      throw new NotFoundException(`No filter with id "${id}" found`);
+    }
+
+    await this.filterRepository.deleteFilter(id);
+  }
+
   async updateFilter(
     id: string,
     filter: string,
