@@ -30,6 +30,16 @@ export class FilterRepository {
       },
     });
   }
+  /** Deletes the filter and its participant assignments. */
+  async deleteFilter(id: string) {
+    await this.databaseService.$transaction([
+      this.databaseService.participantFilter.deleteMany({
+        where: { filterid: id },
+      }),
+      this.databaseService.filter.delete({ where: { id } }),
+    ]);
+  }
+
   async updateFilter(
     id: string,
     filter: string,

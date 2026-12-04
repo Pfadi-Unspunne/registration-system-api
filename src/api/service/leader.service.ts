@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { LeaderRepository } from 'src/database/repository/leader.repository';
 import {
   CreateLeaderPayload,
@@ -96,6 +101,25 @@ export class LeaderService {
       updateData,
     );
     return toLeaderResponse(updatedLeader);
+  }
+
+  async deleteLeader(id: string, currentUserId: string): Promise<void> {
+    const leader = await this.leaderRepository.findByUuid(id);
+    if (leader == null) {
+      throw new NotFoundException(`Leader with id "${id}" was not found`);
+    }
+    if (leader.person.user?.id === currentUserId) {
+      throw new BadRequestException('You cannot delete your own account');
+    }
+
+    const activityCount = await this.leaderRepository.countActivities(id);
+    if (activityCount > 0) {
+      throw new ConflictException(
+        `Leader is still assigned to ${activityCount} activity(ies)`,
+      );
+    }
+
+    await this.leaderRepository.deleteLeader(id, leader.personId);
   }
 }
 

@@ -37,3 +37,25 @@ export class CreateActivityPayload {
   @IsUUID('all', { each: true })
   participantIds?: string[];
 }
+
+export class UpdateActivityPayload {
+  @IsString()
+  @IsNotEmpty()
+  @IsOptional()
+  name?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @IsOptional()
+  description?: string;
+
+  @Type(() => Date)
+  @IsDate()
+  @IsOptional()
+  startDate?: Date;
+
+  @Type(() => Date)
+  @IsDate()
+  @IsOptional()
+  endDate?: Date;
+}

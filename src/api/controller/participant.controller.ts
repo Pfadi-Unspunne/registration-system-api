@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
@@ -44,5 +47,12 @@ export class ParticipantController {
     @Body() payload: UpateParticpantPayload,
   ) {
     return this.participantService.updateParticipant(params.id, payload);
+  }
+
+  @UseGuards(AdminGuard)
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteParticipant(@Param('id') id: string): Promise<void> {
+    return this.participantService.deleteParticipant(id);
   }
 }

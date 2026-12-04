@@ -1,13 +1,17 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../guard/auth.guard';
+import { AdminGuard } from '../guard/admin.guard';
 import { FilterService } from '../service/filter.service';
 import { CreateFilterPayload } from '../payload/filter.payload';
 
@@ -38,5 +42,12 @@ export class FilterController {
       payload.name,
       payload.participantIds,
     );
+  }
+
+  @UseGuards(AdminGuard)
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteFilter(@Param('id') id: string): Promise<void> {
+    return this.filterService.deleteFilter(id);
   }
 }
