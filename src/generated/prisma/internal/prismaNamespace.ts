@@ -1334,7 +1334,8 @@ export const LeaderScalarFieldEnum = {
   updatedAt: 'updatedAt',
   personId: 'personId',
   scoutsName: 'scoutsName',
-  LevelId: 'LevelId'
+  LevelId: 'LevelId',
+  deletedAt: 'deletedAt'
 } as const
 
 export type LeaderScalarFieldEnum = (typeof LeaderScalarFieldEnum)[keyof typeof LeaderScalarFieldEnum]

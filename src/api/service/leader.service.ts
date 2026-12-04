@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -114,13 +113,6 @@ export class LeaderService {
     }
     if (leader.person.user?.id === currentUserId) {
       throw new BadRequestException('You cannot delete your own account');
-    }
-
-    const activityCount = await this.leaderRepository.countActivities(id);
-    if (activityCount > 0) {
-      throw new ConflictException(
-        `Leader is still assigned to ${activityCount} activity(ies)`,
-      );
     }
 
     await this.leaderRepository.deleteLeader(id, leader.personId);

@@ -16,26 +16,24 @@ export class LeaderRepository {
 
   async list() {
     return this.databaseService.leader.findMany({
+      where: { deletedAt: null },
       include: withPersonAndUser,
     });
   }
   async findByUuid(uuid: string) {
     return this.databaseService.leader.findUnique({
-      where: { id: uuid },
+      where: { id: uuid, deletedAt: null },
       include: withPersonAndUser,
     });
   }
 
-  async countActivities(leaderId: string) {
-    return this.databaseService.activity.count({ where: { leaderId } });
-  }
-
-  /** Deletes the leader together with its login account and person record. */
   async deleteLeader(id: string, personId: string) {
     await this.databaseService.$transaction([
       this.databaseService.user.deleteMany({ where: { personId } }),
-      this.databaseService.leader.delete({ where: { id } }),
-      this.databaseService.person.delete({ where: { id: personId } }),
+      this.databaseService.leader.update({
+        where: { id },
+        data: { deletedAt: new Date() },
+      }),
     ]);
   }
   async updateLeader(id: string, leader: Prisma.LeaderUpdateInput) {

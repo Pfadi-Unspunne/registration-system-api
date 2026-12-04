@@ -31,6 +31,7 @@ export type LeaderMinAggregateOutputType = {
   personId: string | null
   scoutsName: string | null
   LevelId: string | null
+  deletedAt: Date | null
 }
 
 export type LeaderMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type LeaderMaxAggregateOutputType = {
   personId: string | null
   scoutsName: string | null
   LevelId: string | null
+  deletedAt: Date | null
 }
 
 export type LeaderCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type LeaderCountAggregateOutputType = {
   personId: number
   scoutsName: number
   LevelId: number
+  deletedAt: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type LeaderMinAggregateInputType = {
   personId?: true
   scoutsName?: true
   LevelId?: true
+  deletedAt?: true
 }
 
 export type LeaderMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type LeaderMaxAggregateInputType = {
   personId?: true
   scoutsName?: true
   LevelId?: true
+  deletedAt?: true
 }
 
 export type LeaderCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type LeaderCountAggregateInputType = {
   personId?: true
   scoutsName?: true
   LevelId?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -160,6 +166,7 @@ export type LeaderGroupByOutputType = {
   personId: string
   scoutsName: string
   LevelId: string
+  deletedAt: Date | null
   _count: LeaderCountAggregateOutputType | null
   _min: LeaderMinAggregateOutputType | null
   _max: LeaderMaxAggregateOutputType | null
@@ -190,6 +197,7 @@ export type LeaderWhereInput = {
   personId?: Prisma.StringFilter<"Leader"> | string
   scoutsName?: Prisma.StringFilter<"Leader"> | string
   LevelId?: Prisma.StringFilter<"Leader"> | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Leader"> | Date | string | null
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   level?: Prisma.XOR<Prisma.LevelScalarRelationFilter, Prisma.LevelWhereInput>
   Activities?: Prisma.ActivityListRelationFilter
@@ -202,6 +210,7 @@ export type LeaderOrderByWithRelationInput = {
   personId?: Prisma.SortOrder
   scoutsName?: Prisma.SortOrder
   LevelId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   person?: Prisma.PersonOrderByWithRelationInput
   level?: Prisma.LevelOrderByWithRelationInput
   Activities?: Prisma.ActivityOrderByRelationAggregateInput
@@ -218,6 +227,7 @@ export type LeaderWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Leader"> | Date | string
   scoutsName?: Prisma.StringFilter<"Leader"> | string
   LevelId?: Prisma.StringFilter<"Leader"> | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Leader"> | Date | string | null
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   level?: Prisma.XOR<Prisma.LevelScalarRelationFilter, Prisma.LevelWhereInput>
   Activities?: Prisma.ActivityListRelationFilter
@@ -230,6 +240,7 @@ export type LeaderOrderByWithAggregationInput = {
   personId?: Prisma.SortOrder
   scoutsName?: Prisma.SortOrder
   LevelId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LeaderCountOrderByAggregateInput
   _max?: Prisma.LeaderMaxOrderByAggregateInput
   _min?: Prisma.LeaderMinOrderByAggregateInput
@@ -245,6 +256,7 @@ export type LeaderScalarWhereWithAggregatesInput = {
   personId?: Prisma.StringWithAggregatesFilter<"Leader"> | string
   scoutsName?: Prisma.StringWithAggregatesFilter<"Leader"> | string
   LevelId?: Prisma.StringWithAggregatesFilter<"Leader"> | string
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Leader"> | Date | string | null
 }
 
 export type LeaderCreateInput = {
@@ -252,6 +264,7 @@ export type LeaderCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   scoutsName: string
+  deletedAt?: Date | string | null
   person: Prisma.PersonCreateNestedOneWithoutLeaderInput
   level: Prisma.LevelCreateNestedOneWithoutLeadersInput
   Activities?: Prisma.ActivityCreateNestedManyWithoutLeaderInput
@@ -264,6 +277,7 @@ export type LeaderUncheckedCreateInput = {
   personId: string
   scoutsName: string
   LevelId: string
+  deletedAt?: Date | string | null
   Activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutLeaderInput
 }
 
@@ -272,6 +286,7 @@ export type LeaderUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   person?: Prisma.PersonUpdateOneRequiredWithoutLeaderNestedInput
   level?: Prisma.LevelUpdateOneRequiredWithoutLeadersNestedInput
   Activities?: Prisma.ActivityUpdateManyWithoutLeaderNestedInput
@@ -284,6 +299,7 @@ export type LeaderUncheckedUpdateInput = {
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
   LevelId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   Activities?: Prisma.ActivityUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
@@ -294,6 +310,7 @@ export type LeaderCreateManyInput = {
   personId: string
   scoutsName: string
   LevelId: string
+  deletedAt?: Date | string | null
 }
 
 export type LeaderUpdateManyMutationInput = {
@@ -301,6 +318,7 @@ export type LeaderUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type LeaderUncheckedUpdateManyInput = {
@@ -310,6 +328,7 @@ export type LeaderUncheckedUpdateManyInput = {
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
   LevelId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type LeaderNullableScalarRelationFilter = {
@@ -330,6 +349,7 @@ export type LeaderCountOrderByAggregateInput = {
   personId?: Prisma.SortOrder
   scoutsName?: Prisma.SortOrder
   LevelId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type LeaderMaxOrderByAggregateInput = {
@@ -339,6 +359,7 @@ export type LeaderMaxOrderByAggregateInput = {
   personId?: Prisma.SortOrder
   scoutsName?: Prisma.SortOrder
   LevelId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type LeaderMinOrderByAggregateInput = {
@@ -348,6 +369,7 @@ export type LeaderMinOrderByAggregateInput = {
   personId?: Prisma.SortOrder
   scoutsName?: Prisma.SortOrder
   LevelId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type LeaderScalarRelationFilter = {
@@ -395,6 +417,10 @@ export type LeaderUncheckedUpdateOneWithoutPersonNestedInput = {
   delete?: Prisma.LeaderWhereInput | boolean
   connect?: Prisma.LeaderWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeaderUpdateToOneWithWhereWithoutPersonInput, Prisma.LeaderUpdateWithoutPersonInput>, Prisma.LeaderUncheckedUpdateWithoutPersonInput>
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type LeaderCreateNestedOneWithoutActivitiesInput = {
@@ -458,6 +484,7 @@ export type LeaderCreateWithoutPersonInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   scoutsName: string
+  deletedAt?: Date | string | null
   level: Prisma.LevelCreateNestedOneWithoutLeadersInput
   Activities?: Prisma.ActivityCreateNestedManyWithoutLeaderInput
 }
@@ -468,6 +495,7 @@ export type LeaderUncheckedCreateWithoutPersonInput = {
   updatedAt?: Date | string
   scoutsName: string
   LevelId: string
+  deletedAt?: Date | string | null
   Activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutLeaderInput
 }
 
@@ -492,6 +520,7 @@ export type LeaderUpdateWithoutPersonInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   level?: Prisma.LevelUpdateOneRequiredWithoutLeadersNestedInput
   Activities?: Prisma.ActivityUpdateManyWithoutLeaderNestedInput
 }
@@ -502,6 +531,7 @@ export type LeaderUncheckedUpdateWithoutPersonInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
   LevelId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   Activities?: Prisma.ActivityUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
@@ -510,6 +540,7 @@ export type LeaderCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   scoutsName: string
+  deletedAt?: Date | string | null
   person: Prisma.PersonCreateNestedOneWithoutLeaderInput
   level: Prisma.LevelCreateNestedOneWithoutLeadersInput
 }
@@ -521,6 +552,7 @@ export type LeaderUncheckedCreateWithoutActivitiesInput = {
   personId: string
   scoutsName: string
   LevelId: string
+  deletedAt?: Date | string | null
 }
 
 export type LeaderCreateOrConnectWithoutActivitiesInput = {
@@ -544,6 +576,7 @@ export type LeaderUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   person?: Prisma.PersonUpdateOneRequiredWithoutLeaderNestedInput
   level?: Prisma.LevelUpdateOneRequiredWithoutLeadersNestedInput
 }
@@ -555,6 +588,7 @@ export type LeaderUncheckedUpdateWithoutActivitiesInput = {
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
   LevelId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type LeaderCreateWithoutLevelInput = {
@@ -562,6 +596,7 @@ export type LeaderCreateWithoutLevelInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   scoutsName: string
+  deletedAt?: Date | string | null
   person: Prisma.PersonCreateNestedOneWithoutLeaderInput
   Activities?: Prisma.ActivityCreateNestedManyWithoutLeaderInput
 }
@@ -572,6 +607,7 @@ export type LeaderUncheckedCreateWithoutLevelInput = {
   updatedAt?: Date | string
   personId: string
   scoutsName: string
+  deletedAt?: Date | string | null
   Activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutLeaderInput
 }
 
@@ -611,6 +647,7 @@ export type LeaderScalarWhereInput = {
   personId?: Prisma.StringFilter<"Leader"> | string
   scoutsName?: Prisma.StringFilter<"Leader"> | string
   LevelId?: Prisma.StringFilter<"Leader"> | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Leader"> | Date | string | null
 }
 
 export type LeaderCreateManyLevelInput = {
@@ -619,6 +656,7 @@ export type LeaderCreateManyLevelInput = {
   updatedAt?: Date | string
   personId: string
   scoutsName: string
+  deletedAt?: Date | string | null
 }
 
 export type LeaderUpdateWithoutLevelInput = {
@@ -626,6 +664,7 @@ export type LeaderUpdateWithoutLevelInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   person?: Prisma.PersonUpdateOneRequiredWithoutLeaderNestedInput
   Activities?: Prisma.ActivityUpdateManyWithoutLeaderNestedInput
 }
@@ -636,6 +675,7 @@ export type LeaderUncheckedUpdateWithoutLevelInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   Activities?: Prisma.ActivityUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
@@ -645,6 +685,7 @@ export type LeaderUncheckedUpdateManyWithoutLevelInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   scoutsName?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -685,6 +726,7 @@ export type LeaderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   personId?: boolean
   scoutsName?: boolean
   LevelId?: boolean
+  deletedAt?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   level?: boolean | Prisma.LevelDefaultArgs<ExtArgs>
   Activities?: boolean | Prisma.Leader$ActivitiesArgs<ExtArgs>
@@ -700,9 +742,10 @@ export type LeaderSelectScalar = {
   personId?: boolean
   scoutsName?: boolean
   LevelId?: boolean
+  deletedAt?: boolean
 }
 
-export type LeaderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "personId" | "scoutsName" | "LevelId", ExtArgs["result"]["leader"]>
+export type LeaderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "personId" | "scoutsName" | "LevelId" | "deletedAt", ExtArgs["result"]["leader"]>
 export type LeaderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   level?: boolean | Prisma.LevelDefaultArgs<ExtArgs>
@@ -724,6 +767,7 @@ export type $LeaderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     personId: string
     scoutsName: string
     LevelId: string
+    deletedAt: Date | null
   }, ExtArgs["result"]["leader"]>
   composites: {}
 }
@@ -1102,6 +1146,7 @@ export interface LeaderFieldRefs {
   readonly personId: Prisma.FieldRef<"Leader", 'String'>
   readonly scoutsName: Prisma.FieldRef<"Leader", 'String'>
   readonly LevelId: Prisma.FieldRef<"Leader", 'String'>
+  readonly deletedAt: Prisma.FieldRef<"Leader", 'DateTime'>
 }
     
 

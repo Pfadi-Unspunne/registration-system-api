@@ -114,6 +114,8 @@ model Leader {
   LevelId    String
   level      Level      @relation(fields: [LevelId], references: [id])
   Activities Activity[]
+
+  deletedAt DateTime?
 }
 
 model Activity {

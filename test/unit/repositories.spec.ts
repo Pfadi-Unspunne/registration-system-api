@@ -84,6 +84,39 @@ describe('repositories', () => {
     );
   });
 
+  it('lists only leaders that are not deleted', async () => {
+    const leader = model();
+    const repository = new LeaderRepository({ leader } as never);
+
+    await repository.list();
+
+    expect(leader.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { deletedAt: null } }),
+    );
+  });
+
+  it('soft deletes a leader and removes the login account', async () => {
+    const leader = model();
+    const user = { deleteMany: jest.fn() };
+    const $transaction = jest.fn();
+    const repository = new LeaderRepository({
+      leader,
+      user,
+      $transaction,
+    } as never);
+
+    await repository.deleteLeader('leader-1', 'person-1');
+
+    expect(user.deleteMany).toHaveBeenCalledWith({
+      where: { personId: 'person-1' },
+    });
+    expect(leader.update).toHaveBeenCalledWith({
+      where: { id: 'leader-1' },
+      data: { deletedAt: expect.any(Date) },
+    });
+    expect($transaction).toHaveBeenCalledTimes(1);
+  });
+
   it('handles leader and level operations', async () => {
     const leader = model();
     const level = model();
@@ -98,7 +131,7 @@ describe('repositories', () => {
     await levelRepository.updateLevel('level-1', { name: 'Bear' });
 
     expect(leader.findUnique).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: 'leader-1' } }),
+      expect.objectContaining({ where: { id: 'leader-1', deletedAt: null } }),
     );
     expect(leader.create).toHaveBeenCalled();
     expect(level.findMany).toHaveBeenCalled();
