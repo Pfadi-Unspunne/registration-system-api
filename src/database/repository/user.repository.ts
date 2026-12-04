@@ -27,4 +27,11 @@ export class UserRepository {
       },
     });
   }
+
+  async setPassword(id: string, password: string) {
+    return this.databaseService.user.update({
+      where: { id },
+      data: { password },
+    });
+  }
 }

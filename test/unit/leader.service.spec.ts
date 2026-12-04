@@ -13,6 +13,7 @@ describe('LeaderService', () => {
   };
   const authService = {
     createUser: jest.fn(),
+    sendSignupInvite: jest.fn(),
   };
   let service: LeaderService;
 
@@ -22,7 +23,6 @@ describe('LeaderService', () => {
     scoutsName: 'Max Wolf',
     email: 'max@example.com',
     LevelId: 'level-1',
-    password: 'a-very-secure-password',
   };
 
   beforeEach(() => {
@@ -83,9 +83,13 @@ describe('LeaderService', () => {
     });
     expect(authService.createUser).toHaveBeenCalledWith(
       'max@example.com',
-      'a-very-secure-password',
       'leader-1',
       Role.USER,
+    );
+    expect(authService.sendSignupInvite).toHaveBeenCalledWith(
+      'user-1',
+      'max@example.com',
+      'Max',
     );
   });
 
@@ -95,12 +99,15 @@ describe('LeaderService', () => {
       id: 'leader-1',
       person: { name: 'Max', lastName: 'Mustermann', email: 'max@example.com' },
     });
+    authService.createUser.mockResolvedValue({
+      id: 'user-1',
+      role: Role.ADMIN,
+    });
 
     await service.insertLeader({ ...payload, role: Role.ADMIN });
 
     expect(authService.createUser).toHaveBeenCalledWith(
       'max@example.com',
-      'a-very-secure-password',
       'leader-1',
       Role.ADMIN,
     );

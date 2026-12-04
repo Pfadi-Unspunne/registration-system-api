@@ -35,26 +35,30 @@ export class LeaderService {
         `Level with id "${payload.LevelId}" was not found`,
       );
     }
-    const { password, ...leaderPayload } = payload;
     const insertedLeader = await this.leaderRepository.insertLeader({
-      scoutsName: leaderPayload.scoutsName,
+      scoutsName: payload.scoutsName,
       level: {
-        connect: { id: leaderPayload.LevelId },
+        connect: { id: payload.LevelId },
       },
       person: {
         create: {
-          name: leaderPayload.name,
-          lastName: leaderPayload.lastName,
-          email: leaderPayload.email,
+          name: payload.name,
+          lastName: payload.lastName,
+          email: payload.email,
         },
       },
     });
 
     const user = await this.authService.createUser(
       payload.email,
-      password,
       insertedLeader.id,
       payload.role ?? Role.USER,
+    );
+
+    await this.authService.sendSignupInvite(
+      user.id,
+      payload.email,
+      payload.name,
     );
 
     // The user is created after the leader, so the inserted leader has none yet.

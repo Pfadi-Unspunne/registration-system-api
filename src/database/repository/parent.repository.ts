@@ -52,11 +52,6 @@ export class ParentRepository {
     });
   }
 
-  /**
-   * Deletes the parent, its registration links and its person record.
-   * Links to participants are intentionally not removed: the service refuses to
-   * delete a parent that still has children, and the FK (ON DELETE RESTRICT) backs that up.
-   */
   async deleteParent(id: string, personId: string) {
     await this.databaseService.$transaction([
       this.databaseService.registrationLink.deleteMany({

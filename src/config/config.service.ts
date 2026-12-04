@@ -67,6 +67,24 @@ export class ConfigService {
     return expiresIn;
   }
 
+  get signupBaseUrl(): string {
+    return this.required('SIGNUP_BASE_URL');
+  }
+
+  get signupTokenExpiresInSeconds(): number {
+    const expiresIn = Number(
+      process.env['SIGNUP_TOKEN_EXPIRES_IN_SECONDS'] ?? 7 * 24 * 60 * 60,
+    );
+
+    if (!Number.isInteger(expiresIn) || expiresIn <= 0) {
+      throw new Error(
+        'SIGNUP_TOKEN_EXPIRES_IN_SECONDS must be a positive integer',
+      );
+    }
+
+    return expiresIn;
+  }
+
   get port(): number {
     const port = Number(process.env['PORT'] ?? 3000);
 
