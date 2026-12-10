@@ -32,7 +32,7 @@ export class ActivityService {
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
 
   async listActiveActivities() {
     return this.activityRepository.listActivActivities();
@@ -97,10 +97,10 @@ export class ActivityService {
 
     const participants = activity.participantIds
       ? await Promise.all(
-          activity.participantIds.map((participantId) =>
-            this.participantRepository.findByUuid(participantId),
-          ),
-        )
+        activity.participantIds.map((participantId) =>
+          this.participantRepository.findByUuid(participantId),
+        ),
+      )
       : await this.participantRepository.findByLevelId(activity.LevelId!);
 
     const missingParticipantIndex = participants.findIndex(
@@ -126,10 +126,10 @@ export class ActivityService {
       },
       ...(activity.LevelId
         ? {
-            level: {
-              connect: { id: activity.LevelId },
-            },
-          }
+          level: {
+            connect: { id: activity.LevelId },
+          },
+        }
         : {}),
     });
 
@@ -155,7 +155,7 @@ export class ActivityService {
           parent.id,
           insertedActivity.id,
         );
-      const registrationUrl = this.buildRegistrationUrl(registrationLink.id);
+      const registrationUrl = this.buildRegistrationUrl(registrationLink);
       const html = await this.renderInvitationTemplate({
         ACTIVITY_DATE: date,
         INVITE_TEXT: inviteText,

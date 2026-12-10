@@ -3,24 +3,29 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { RegistrationLinkRepository } from 'src/database/repository/registration_link.repository';
 import { ActivityRepository } from 'src/database/repository/activity.repository';
 import { ActivityParticipantRepository } from 'src/database/repository/activity_participant.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { RegistrationLinkResponse } from 'src/api/response/registration_link.response';
+import { RegistrationTokenPayload } from 'src/api/payload/registration_link.payload';
+
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class RegistrationLinkService {
   constructor(
-    private readonly registrationLinkRepository: RegistrationLinkRepository,
     private readonly activityRepository: ActivityRepository,
     private readonly activityParticipantRepository: ActivityParticipantRepository,
     private readonly parentRepository: ParentRepository,
     private readonly participantRepository: ParticipantRepository,
+    private readonly jwtService: JwtService,
   ) { }
 
-  async createRegistrationLink(parentId: string, activityId: string) {
+  async createRegistrationLink(
+    parentId: string,
+    activityId: string,
+  ): Promise<string> {
     const parent = await this.parentRepository.findByUuid(parentId);
     const activity = await this.activityRepository.findByUuid(activityId);
 
@@ -34,17 +39,21 @@ export class RegistrationLinkService {
       );
     }
 
-    return this.registrationLinkRepository.createRegistrationLink(
-      parentId,
-      activityId,
-    );
+    const tokenPayload: RegistrationTokenPayload = {
+      parentId: parentId,
+      activityId: activityId,
+    };
+    return this.jwtService.signAsync(tokenPayload);
   }
 
-  async getRegistrationLinkData(id: string): Promise<RegistrationLinkResponse> {
-    const registrationLink =
-      await this.registrationLinkRepository.findByUuid(id);
+  async getRegistrationLinkData(
+    token: string,
+  ): Promise<RegistrationLinkResponse> {
+    const registrationLink: RegistrationTokenPayload =
+      this.jwtService.decode(token);
+
     if (!registrationLink) {
-      throw new NotFoundException('Registration link not found');
+      throw new NotFoundException('Registration Link is invalid');
     }
 
     const activity = await this.activityRepository.findByUuid(
@@ -67,9 +76,6 @@ export class RegistrationLinkService {
     }
     const { person, ...parentData } = parent;
     return {
-      id: registrationLink.id,
-      createdAt: registrationLink.createdAt,
-      updatedAt: registrationLink.updatedAt,
       participands:
         activityParticipants?.map(({ participand, registerd }) => {
           const { person, ...participant } = participand;
@@ -94,7 +100,7 @@ export class RegistrationLinkService {
   async registerParticipand(
     participandId: string,
     activityId: string,
-    registrationLinkId: string,
+    registrationToken: string,
     register: boolean,
   ) {
     const participand =
@@ -112,8 +118,8 @@ export class RegistrationLinkService {
       throw new NotFoundException(`No Activity with id ${activityId} found`);
     }
 
-    const registrationLink =
-      await this.registrationLinkRepository.findByUuid(registrationLinkId);
+    const registrationLink: RegistrationTokenPayload =
+      this.jwtService.decode(registrationToken);
 
     if (registrationLink == null) {
       throw new NotFoundException('no such registration Link found');
