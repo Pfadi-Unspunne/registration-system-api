@@ -5,7 +5,6 @@ import { LeaderRepository } from '../../src/database/repository/leader.repositor
 import { LevelRepository } from '../../src/database/repository/level.repository';
 import { ParentRepository } from '../../src/database/repository/parent.repository';
 import { ParticipantRepository } from '../../src/database/repository/participant.repository';
-import { RegistrationLinkRepository } from '../../src/database/repository/registration_link.repository';
 import { UserRepository } from '../../src/database/repository/user.repository';
 
 const model = () => ({
@@ -193,28 +192,13 @@ describe('repositories', () => {
     });
   });
 
-  it('handles registration-link and user operations', async () => {
-    const registrationLink = model();
+  it('handles user operations', async () => {
     const user = model();
-    const registrationRepository = new RegistrationLinkRepository({
-      registrationLink,
-    } as never);
     const userRepository = new UserRepository({ user } as never);
 
-    await registrationRepository.createRegistrationLink(
-      'parent-1',
-      'activity-1',
-    );
-    await registrationRepository.findByUuid('link-1');
     await userRepository.createUser({ username: 'user' } as never);
     await userRepository.findUserByUsername('user');
 
-    expect(registrationLink.create).toHaveBeenCalledWith({
-      data: { parentId: 'parent-1', activityId: 'activity-1' },
-    });
-    expect(registrationLink.findUnique).toHaveBeenCalledWith({
-      where: { id: 'link-1' },
-    });
     expect(user.create).toHaveBeenCalledWith({
       data: { username: 'user' },
     });

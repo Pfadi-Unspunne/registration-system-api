@@ -198,9 +198,9 @@ describe('ActivityService', () => {
         },
       },
     ]);
-    registrationLinkService.createRegistrationLink.mockResolvedValue({
-      id: 'link with spaces',
-    });
+    registrationLinkService.createRegistrationLink.mockResolvedValue(
+      'link with spaces',
+    );
 
     await expect(
       service.createActivity({

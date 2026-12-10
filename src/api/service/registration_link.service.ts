@@ -1,16 +1,16 @@
 import {
+  ForbiddenException,
+  GoneException,
   Injectable,
   NotFoundException,
-  UnauthorizedException,
 } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { ActivityRepository } from 'src/database/repository/activity.repository';
 import { ActivityParticipantRepository } from 'src/database/repository/activity_participant.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
-import { ParticipantRepository } from 'src/database/repository/participant.repository';
 import { RegistrationLinkResponse } from 'src/api/response/registration_link.response';
 import { RegistrationTokenPayload } from 'src/api/payload/registration_link.payload';
-
-import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from 'src/config/config.service';
 
 @Injectable()
 export class RegistrationLinkService {
@@ -18,8 +18,8 @@ export class RegistrationLinkService {
     private readonly activityRepository: ActivityRepository,
     private readonly activityParticipantRepository: ActivityParticipantRepository,
     private readonly parentRepository: ParentRepository,
-    private readonly participantRepository: ParticipantRepository,
     private readonly jwtService: JwtService,
+    private readonly configService: ConfigService,
   ) { }
 
   async createRegistrationLink(
@@ -39,55 +39,47 @@ export class RegistrationLinkService {
       );
     }
 
-    const tokenPayload: RegistrationTokenPayload = {
-      parentId: parentId,
-      activityId: activityId,
-    };
-    return this.jwtService.signAsync(tokenPayload);
+    const tokenPayload: RegistrationTokenPayload = { parentId, activityId };
+    const secondsUntilActivityEnd = Math.floor(
+      (activity.endDate.getTime() - Date.now()) / 1000,
+    );
+
+    return this.jwtService.signAsync(tokenPayload, {
+      secret: this.configService.registrationJwtSecret,
+      expiresIn: Math.max(1, secondsUntilActivityEnd),
+    });
   }
 
   async getRegistrationLinkData(
     token: string,
   ): Promise<RegistrationLinkResponse> {
-    const registrationLink: RegistrationTokenPayload =
-      this.jwtService.decode(token);
+    const { parentId, activityId } = await this.verifyRegistrationToken(token);
 
-    if (!registrationLink) {
-      throw new NotFoundException('Registration Link is invalid');
-    }
-
-    const activity = await this.activityRepository.findByUuid(
-      registrationLink.activityId,
-    );
-    const parent = await this.parentRepository.findByUuid(
-      registrationLink.parentId,
-    );
-
-    const activityParticipants =
-      await this.activityParticipantRepository.findByActivityId(
-        registrationLink.activityId,
-        registrationLink.parentId,
-      );
+    const [activity, parent, activityParticipants] = await Promise.all([
+      this.activityRepository.findByUuid(activityId),
+      this.parentRepository.findByUuid(parentId),
+      this.activityParticipantRepository.findByActivityId(activityId, parentId),
+    ]);
 
     if (parent == null || activity == null) {
       throw new NotFoundException(
         'No parent or activity found for this registration',
       );
     }
+
     const { person, ...parentData } = parent;
     return {
-      participands:
-        activityParticipants?.map(({ participand, registerd }) => {
-          const { person, ...participant } = participand;
-          return {
-            ...participant,
-            name: person.name,
-            lastName: person.lastName,
-            email: person.email,
-            registered: registerd,
-          };
-        }) ?? [],
-      activity: activity,
+      participands: activityParticipants.map(({ participand, registerd }) => {
+        const { person, ...participant } = participand;
+        return {
+          ...participant,
+          name: person.name,
+          lastName: person.lastName,
+          email: person.email,
+          registered: registerd,
+        };
+      }),
+      activity,
       parent: {
         ...parentData,
         name: person.name,
@@ -103,13 +95,11 @@ export class RegistrationLinkService {
     registrationToken: string,
     register: boolean,
   ) {
-    const participand =
-      await this.participantRepository.findByUuid(participandId);
+    const registrationLink =
+      await this.verifyRegistrationToken(registrationToken);
 
-    if (participand == null) {
-      throw new NotFoundException(
-        `No Participand with id ${participandId} found`,
-      );
+    if (registrationLink.activityId !== activityId) {
+      throw new ForbiddenException('You are not allowed to do this action');
     }
 
     const activity = await this.activityRepository.findByUuid(activityId);
@@ -118,34 +108,22 @@ export class RegistrationLinkService {
       throw new NotFoundException(`No Activity with id ${activityId} found`);
     }
 
-    const registrationLink: RegistrationTokenPayload =
-      this.jwtService.decode(registrationToken);
-
-    if (registrationLink == null) {
-      throw new NotFoundException('no such registration Link found');
+    if (activity.startDate <= new Date()) {
+      throw new GoneException('Registration for this activity is closed');
     }
 
-    const activityParticipant =
-      await this.activityParticipantRepository.findByActivityAndParticipant(
+    const parentsParticipants =
+      await this.activityParticipantRepository.findByActivityId(
         activityId,
-        participandId,
+        registrationLink.parentId,
       );
 
-    if (activityParticipant == null) {
-      throw new NotFoundException('No such activity found');
-    }
+    const isParentsParticipant = parentsParticipants.some(
+      ({ participand }) => participand.id === participandId,
+    );
 
-    if (
-      registrationLink.activityId != activityId ||
-      activityParticipant.participandId != participandId
-    ) {
-      throw new UnauthorizedException('You are not alowed to do this action');
-    }
-
-    if (activityParticipant == null) {
-      throw new NotFoundException(
-        `Participand ${participandId} is not registered for activity ${activityId}`,
-      );
+    if (!isParentsParticipant) {
+      throw new ForbiddenException('You are not allowed to do this action');
     }
 
     return this.activityParticipantRepository.updateRegistration(
@@ -153,5 +131,18 @@ export class RegistrationLinkService {
       participandId,
       register,
     );
+  }
+
+  private async verifyRegistrationToken(
+    token: string,
+  ): Promise<RegistrationTokenPayload> {
+    try {
+      return await this.jwtService.verifyAsync<RegistrationTokenPayload>(
+        token,
+        { secret: this.configService.registrationJwtSecret },
+      );
+    } catch {
+      throw new NotFoundException('Registration Link is invalid');
+    }
   }
 }
