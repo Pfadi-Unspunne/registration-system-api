@@ -6,7 +6,6 @@ import { LeaderRepository } from 'src/database/repository/leader.repository';
 import { LevelRepository } from 'src/database/repository/level.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
 import { ParticipantRepository } from 'src/database/repository/participant.repository';
-import { RegistrationLinkRepository } from 'src/database/repository/registration_link.repository';
 import { UserRepository } from 'src/database/repository/user.repository';
 import { FilterRepository } from './filter.repository';
 
@@ -17,7 +16,6 @@ const repositories = [
   LevelRepository,
   ParentRepository,
   ParticipantRepository,
-  RegistrationLinkRepository,
   UserRepository,
   FilterRepository,
 ];

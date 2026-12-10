@@ -46,18 +46,6 @@ enum Role {
   USER
 }
 
-model RegistrationLink {
-  id        String   @id @default(dbgenerated("(UUID())"))
-  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
-  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)"))
-
-  activityId String
-  activity   Activity @relation(fields: [activityId], references: [id])
-
-  parentId String
-  parent   Parent @relation(fields: [parentId], references: [id])
-}
-
 model Participant {
   id        String   @id @default(dbgenerated("(UUID())"))
   createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP(3)"))
@@ -99,7 +87,6 @@ model Parent {
   person   Person @relation(fields: [personId], references: [id])
 
   partisipantParents PartisipantParent[]
-  registrationLinks  RegistrationLink[]
 }
 
 model Leader {
@@ -133,8 +120,6 @@ model Activity {
 
   leaderId String
   leader   Leader @relation(fields: [leaderId], references: [id])
-
-  registrationLinks RegistrationLink[]
 
   activityParticipants Activity_Participant[]
 }

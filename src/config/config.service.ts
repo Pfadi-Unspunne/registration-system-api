@@ -57,6 +57,10 @@ export class ConfigService {
     return this.required('JWT_SECRET');
   }
 
+  get registrationJwtSecret(): string {
+    return this.required('REGISTRATION_JWT_SECRET');
+  }
+
   get jwtExpiresInSeconds(): number {
     const expiresIn = Number(this.required('JWT_EXPIRES_IN_SECONDS'));
 

@@ -1,7 +1,12 @@
-import { IsBoolean, IsUUID } from 'class-validator';
+import { IsBoolean, IsJWT, IsUUID } from 'class-validator';
+
+export type RegistrationTokenPayload = {
+  parentId: string;
+  activityId: string;
+};
 
 export class GetRegistrationLinkPayload {
-  @IsUUID()
+  @IsJWT()
   id!: string;
 }
 export class RegisterParticipandPayload {
@@ -11,7 +16,7 @@ export class RegisterParticipandPayload {
   @IsUUID()
   activityId!: string;
 
-  @IsUUID()
+  @IsJWT()
   registrationLink!: string;
 
   @IsBoolean()
