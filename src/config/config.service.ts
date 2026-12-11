@@ -99,6 +99,10 @@ export class ConfigService {
     return port;
   }
 
+  get frontendUrl(): string {
+    return process.env['FRONTEND_URL'] ?? 'https://registration.unspunne.ch';
+  }
+
   private required(name: string): string {
     const value = process.env[name];
 
