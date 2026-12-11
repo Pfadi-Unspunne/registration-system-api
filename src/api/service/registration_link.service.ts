@@ -20,7 +20,7 @@ export class RegistrationLinkService {
     private readonly parentRepository: ParentRepository,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-  ) { }
+  ) {}
 
   async createRegistrationLink(
     parentId: string,

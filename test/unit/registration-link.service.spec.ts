@@ -158,7 +158,12 @@ describe('RegistrationLinkService', () => {
       });
 
       await expect(
-        service.registerParticipand('participant-1', 'activity-1', token, false),
+        service.registerParticipand(
+          'participant-1',
+          'activity-1',
+          token,
+          false,
+        ),
       ).resolves.toEqual({ registerd: false });
       expect(
         activityParticipantRepository.findByActivityId,
@@ -210,7 +215,12 @@ describe('RegistrationLinkService', () => {
 
     it('rejects an invalid token before touching the database', async () => {
       await expect(
-        service.registerParticipand('participant-1', 'activity-1', 'nope', true),
+        service.registerParticipand(
+          'participant-1',
+          'activity-1',
+          'nope',
+          true,
+        ),
       ).rejects.toBeInstanceOf(NotFoundException);
       expect(activityRepository.findByUuid).not.toHaveBeenCalled();
     });

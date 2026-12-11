@@ -4,7 +4,7 @@ import { CreateLoginPayload } from '../payload/login.payload';
 
 @Controller('user')
 export class UserController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private readonly authService: AuthService) {}
 
   @Post()
   @HttpCode(HttpStatus.NO_CONTENT)

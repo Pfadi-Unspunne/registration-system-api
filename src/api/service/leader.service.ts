@@ -21,7 +21,7 @@ export class LeaderService {
     private readonly leaderRepository: LeaderRepository,
     private readonly levelRepository: LevelRepository,
     private authService: AuthService,
-  ) { }
+  ) {}
 
   async listLeader(): Promise<LeaderResponse[]> {
     const leaders = await this.leaderRepository.list();

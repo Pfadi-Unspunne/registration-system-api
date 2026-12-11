@@ -23,7 +23,7 @@ import { AdminGuard } from '../guard/admin.guard';
 @Controller('participant')
 @UseGuards(AuthGuard)
 export class ParticipantController {
-  constructor(private readonly participantService: ParticipantService) { }
+  constructor(private readonly participantService: ParticipantService) {}
 
   @Get()
   async listParticipadts(

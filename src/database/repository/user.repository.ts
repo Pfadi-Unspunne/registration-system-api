@@ -4,7 +4,7 @@ import { DatabaseService } from '../database.service';
 
 @Injectable()
 export class UserRepository {
-  constructor(private readonly databaseService: DatabaseService) { }
+  constructor(private readonly databaseService: DatabaseService) {}
 
   async findByUuid(id: string) {
     return this.databaseService.user.findUnique({

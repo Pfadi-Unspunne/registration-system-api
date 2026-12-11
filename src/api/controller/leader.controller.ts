@@ -23,7 +23,7 @@ import { AdminGuard } from '../guard/admin.guard';
 @Controller('leader')
 @UseGuards(AuthGuard, AdminGuard)
 export class LeaderController {
-  constructor(private readonly leaderService: LeaderService) { }
+  constructor(private readonly leaderService: LeaderService) {}
 
   @Get()
   async listLeaders(): Promise<LeaderResponse[]> {

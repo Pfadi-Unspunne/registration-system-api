@@ -3,9 +3,8 @@ import * as fsPromises from 'node:fs/promises';
 import { ActivityService } from '../../src/api/service/activity.service';
 
 jest.mock('node:fs/promises', () => {
-  const actual = jest.requireActual<typeof import('node:fs/promises')>(
-    'node:fs/promises',
-  );
+  const actual =
+    jest.requireActual<typeof import('node:fs/promises')>('node:fs/promises');
   return {
     ...actual,
     access: jest.fn(actual.access),
@@ -223,14 +222,17 @@ describe('ActivityService', () => {
       'activity-1',
       'participant-2',
     );
-    expect(
-      registrationLinkService.createRegistrationLink,
-    ).toHaveBeenCalledWith('parent-1', 'activity-1');
+    expect(registrationLinkService.createRegistrationLink).toHaveBeenCalledWith(
+      'parent-1',
+      'activity-1',
+    );
     expect(mailService.sendMail).toHaveBeenCalledWith(
       'parent@example.com',
       'Invitation',
       expect.stringContaining('&lt;'),
-      expect.stringContaining('https://example.com/register/link%20with%20spaces'),
+      expect.stringContaining(
+        'https://example.com/register/link%20with%20spaces',
+      ),
     );
   });
 
@@ -251,9 +253,7 @@ describe('ActivityService', () => {
       LevelId: 'level-1',
     });
 
-    expect(participantRepository.findByLevelId).toHaveBeenCalledWith(
-      'level-1',
-    );
+    expect(participantRepository.findByLevelId).toHaveBeenCalledWith('level-1');
     expect(mailService.sendMail).not.toHaveBeenCalled();
   });
 
@@ -262,18 +262,26 @@ describe('ActivityService', () => {
     access.mockRejectedValueOnce(new Error('permission denied'));
 
     await expect(
-      (service as never as {
-        renderInvitationTemplate: (values: Record<string, string>) => Promise<string>;
-      }).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
+      (
+        service as never as {
+          renderInvitationTemplate: (
+            values: Record<string, string>,
+          ) => Promise<string>;
+        }
+      ).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
     ).rejects.toThrow('permission denied');
 
     access.mockRejectedValue(
       Object.assign(new Error('missing'), { code: 'ENOENT' }),
     );
     await expect(
-      (service as never as {
-        renderInvitationTemplate: (values: Record<string, string>) => Promise<string>;
-      }).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
+      (
+        service as never as {
+          renderInvitationTemplate: (
+            values: Record<string, string>,
+          ) => Promise<string>;
+        }
+      ).renderInvitationTemplate({ INVITE_TEXT: 'text' }),
     ).rejects.toThrow('Activity invitation email template was not found');
     access.mockReset();
   });
