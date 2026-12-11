@@ -5,6 +5,9 @@ import { ConfigService } from './config/config.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors({
+    origin: [app.get(ConfigService).frontendUrl],
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
