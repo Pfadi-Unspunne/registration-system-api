@@ -399,7 +399,6 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Person: 'Person',
   User: 'User',
-  RegistrationLink: 'RegistrationLink',
   Participant: 'Participant',
   PartisipantParent: 'PartisipantParent',
   Parent: 'Parent',
@@ -424,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "user" | "registrationLink" | "participant" | "partisipantParent" | "parent" | "leader" | "activity" | "activity_Participant" | "level" | "filter" | "participantFilter"
+    modelProps: "person" | "user" | "participant" | "partisipantParent" | "parent" | "leader" | "activity" | "activity_Participant" | "level" | "filter" | "participantFilter"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -557,72 +556,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
-        }
-      }
-    }
-    RegistrationLink: {
-      payload: Prisma.$RegistrationLinkPayload<ExtArgs>
-      fields: Prisma.RegistrationLinkFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.RegistrationLinkFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.RegistrationLinkFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        findFirst: {
-          args: Prisma.RegistrationLinkFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.RegistrationLinkFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        findMany: {
-          args: Prisma.RegistrationLinkFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>[]
-        }
-        create: {
-          args: Prisma.RegistrationLinkCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        createMany: {
-          args: Prisma.RegistrationLinkCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        delete: {
-          args: Prisma.RegistrationLinkDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        update: {
-          args: Prisma.RegistrationLinkUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        deleteMany: {
-          args: Prisma.RegistrationLinkDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.RegistrationLinkUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        upsert: {
-          args: Prisma.RegistrationLinkUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegistrationLinkPayload>
-        }
-        aggregate: {
-          args: Prisma.RegistrationLinkAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRegistrationLink>
-        }
-        groupBy: {
-          args: Prisma.RegistrationLinkGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RegistrationLinkGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.RegistrationLinkCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RegistrationLinkCountAggregateOutputType> | number
         }
       }
     }
@@ -1284,17 +1217,6 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const RegistrationLinkScalarFieldEnum = {
-  id: 'id',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  activityId: 'activityId',
-  parentId: 'parentId'
-} as const
-
-export type RegistrationLinkScalarFieldEnum = (typeof RegistrationLinkScalarFieldEnum)[keyof typeof RegistrationLinkScalarFieldEnum]
-
-
 export const ParticipantScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -1362,7 +1284,8 @@ export const Activity_ParticipantScalarFieldEnum = {
   updatedAt: 'updatedAt',
   participandId: 'participandId',
   activityId: 'activityId',
-  registerd: 'registerd'
+  registerd: 'registerd',
+  comment: 'comment'
 } as const
 
 export type Activity_ParticipantScalarFieldEnum = (typeof Activity_ParticipantScalarFieldEnum)[keyof typeof Activity_ParticipantScalarFieldEnum]
@@ -1435,15 +1358,6 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
-export const RegistrationLinkOrderByRelevanceFieldEnum = {
-  id: 'id',
-  activityId: 'activityId',
-  parentId: 'parentId'
-} as const
-
-export type RegistrationLinkOrderByRelevanceFieldEnum = (typeof RegistrationLinkOrderByRelevanceFieldEnum)[keyof typeof RegistrationLinkOrderByRelevanceFieldEnum]
-
-
 export const ParticipantOrderByRelevanceFieldEnum = {
   id: 'id',
   personId: 'personId',
@@ -1495,7 +1409,8 @@ export type ActivityOrderByRelevanceFieldEnum = (typeof ActivityOrderByRelevance
 export const Activity_ParticipantOrderByRelevanceFieldEnum = {
   id: 'id',
   participandId: 'participandId',
-  activityId: 'activityId'
+  activityId: 'activityId',
+  comment: 'comment'
 } as const
 
 export type Activity_ParticipantOrderByRelevanceFieldEnum = (typeof Activity_ParticipantOrderByRelevanceFieldEnum)[keyof typeof Activity_ParticipantOrderByRelevanceFieldEnum]
@@ -1719,7 +1634,6 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   person?: Prisma.PersonOmit
   user?: Prisma.UserOmit
-  registrationLink?: Prisma.RegistrationLinkOmit
   participant?: Prisma.ParticipantOmit
   partisipantParent?: Prisma.PartisipantParentOmit
   parent?: Prisma.ParentOmit

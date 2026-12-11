@@ -53,7 +53,6 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Person: 'Person',
   User: 'User',
-  RegistrationLink: 'RegistrationLink',
   Participant: 'Participant',
   PartisipantParent: 'PartisipantParent',
   Parent: 'Parent',
@@ -104,17 +103,6 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const RegistrationLinkScalarFieldEnum = {
-  id: 'id',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  activityId: 'activityId',
-  parentId: 'parentId'
-} as const
-
-export type RegistrationLinkScalarFieldEnum = (typeof RegistrationLinkScalarFieldEnum)[keyof typeof RegistrationLinkScalarFieldEnum]
 
 
 export const ParticipantScalarFieldEnum = {
@@ -184,7 +172,8 @@ export const Activity_ParticipantScalarFieldEnum = {
   updatedAt: 'updatedAt',
   participandId: 'participandId',
   activityId: 'activityId',
-  registerd: 'registerd'
+  registerd: 'registerd',
+  comment: 'comment'
 } as const
 
 export type Activity_ParticipantScalarFieldEnum = (typeof Activity_ParticipantScalarFieldEnum)[keyof typeof Activity_ParticipantScalarFieldEnum]
@@ -257,15 +246,6 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
-export const RegistrationLinkOrderByRelevanceFieldEnum = {
-  id: 'id',
-  activityId: 'activityId',
-  parentId: 'parentId'
-} as const
-
-export type RegistrationLinkOrderByRelevanceFieldEnum = (typeof RegistrationLinkOrderByRelevanceFieldEnum)[keyof typeof RegistrationLinkOrderByRelevanceFieldEnum]
-
-
 export const ParticipantOrderByRelevanceFieldEnum = {
   id: 'id',
   personId: 'personId',
@@ -317,7 +297,8 @@ export type ActivityOrderByRelevanceFieldEnum = (typeof ActivityOrderByRelevance
 export const Activity_ParticipantOrderByRelevanceFieldEnum = {
   id: 'id',
   participandId: 'participandId',
-  activityId: 'activityId'
+  activityId: 'activityId',
+  comment: 'comment'
 } as const
 
 export type Activity_ParticipantOrderByRelevanceFieldEnum = (typeof Activity_ParticipantOrderByRelevanceFieldEnum)[keyof typeof Activity_ParticipantOrderByRelevanceFieldEnum]

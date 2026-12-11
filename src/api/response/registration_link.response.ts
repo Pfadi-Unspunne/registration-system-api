@@ -5,6 +5,7 @@ export class RegistrationLinkResponse {
   participands!: RegistrationParticipandResponse[];
   parent!: ParentResponse;
   activity!: ActivityResponse;
+  comment?: string | null;
 }
 
 export class RegistrationParticipandResponse {

@@ -29,12 +29,9 @@ export class ActivityRepository {
     });
   }
 
-  /** Deletes the activity with its registration links and participant entries. */
+  /** Deletes the activity with its participant entries. */
   async deleteActivity(id: string) {
     await this.databaseService.$transaction([
-      this.databaseService.registrationLink.deleteMany({
-        where: { activityId: id },
-      }),
       this.databaseService.activity_Participant.deleteMany({
         where: { activityId: id },
       }),

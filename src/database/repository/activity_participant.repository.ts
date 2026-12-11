@@ -19,6 +19,7 @@ export class ActivityParticipantRepository {
       },
       select: {
         registerd: true,
+        comment: true,
         participand: {
           include: {
             person: true,
@@ -52,6 +53,7 @@ export class ActivityParticipantRepository {
     activityId: string,
     participandId: string,
     register: boolean,
+    comment: string,
   ) {
     return this.databaseService.activity_Participant.update({
       where: {
@@ -60,7 +62,7 @@ export class ActivityParticipantRepository {
           participandId,
         },
       },
-      data: { registerd: register },
+      data: { registerd: register, comment: comment },
     });
   }
 }

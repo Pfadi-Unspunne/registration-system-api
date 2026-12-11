@@ -12,20 +12,15 @@ export class RegistrationLinkController {
     private readonly registrationLinkService: RegistrationLinkService,
   ) {}
 
-  @Get(':id')
+  @Get(':token')
   getRegistrationLinkData(
     @Param() payload: GetRegistrationLinkPayload,
   ): Promise<RegistrationLinkResponse> {
-    return this.registrationLinkService.getRegistrationLinkData(payload.id);
+    return this.registrationLinkService.getRegistrationLinkData(payload.token);
   }
 
   @Patch('')
   registerParticipand(@Body() payload: RegisterParticipandPayload) {
-    return this.registrationLinkService.registerParticipand(
-      payload.participandId,
-      payload.activityId,
-      payload.registrationLink,
-      payload.register,
-    );
+    return this.registrationLinkService.registerParticipand(payload);
   }
 }

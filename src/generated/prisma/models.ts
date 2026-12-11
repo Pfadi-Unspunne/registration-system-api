@@ -10,7 +10,6 @@
  */
 export type * from './models/Person.js'
 export type * from './models/User.js'
-export type * from './models/RegistrationLink.js'
 export type * from './models/Participant.js'
 export type * from './models/PartisipantParent.js'
 export type * from './models/Parent.js'
