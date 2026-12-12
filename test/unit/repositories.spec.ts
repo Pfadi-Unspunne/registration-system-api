@@ -50,7 +50,12 @@ describe('repositories', () => {
       'participant-1',
     );
     await repository.create('activity-1', 'participant-1');
-    await repository.updateRegistration('activity-1', 'participant-1', true);
+    await repository.updateRegistration(
+      'activity-1',
+      'participant-1',
+      true,
+      'Komme später',
+    );
 
     expect(activityParticipant.findMany).toHaveBeenCalledTimes(2);
     expect(activityParticipant.findUnique).toHaveBeenCalled();
@@ -58,7 +63,9 @@ describe('repositories', () => {
       data: { activityId: 'activity-1', participandId: 'participant-1' },
     });
     expect(activityParticipant.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { registerd: true } }),
+      expect.objectContaining({
+        data: { registerd: true, comment: 'Komme später' },
+      }),
     );
   });
 
