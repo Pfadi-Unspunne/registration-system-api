@@ -4,7 +4,7 @@ import { DatabaseService } from '../database.service';
 
 @Injectable()
 export class ParentRepository {
-  constructor(private readonly databaseService: DatabaseService) { }
+  constructor(private readonly databaseService: DatabaseService) {}
 
   async listParents() {
     return this.databaseService.parent.findMany({
