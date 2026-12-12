@@ -54,9 +54,6 @@ export class ParentRepository {
 
   async deleteParent(id: string, personId: string) {
     await this.databaseService.$transaction([
-      this.databaseService.registrationLink.deleteMany({
-        where: { parentId: id },
-      }),
       this.databaseService.parent.delete({ where: { id } }),
       this.databaseService.person.delete({ where: { id: personId } }),
     ]);

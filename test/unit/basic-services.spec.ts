@@ -121,11 +121,9 @@ describe('basic services', () => {
     await expect(
       service.updateFilter('filter-1', 'Adults', ['participant-1']),
     ).resolves.toEqual({ id: 'filter-1' });
-    expect(repository.updateFilter).toHaveBeenCalledWith(
-      'filter-1',
-      'Adults',
-      ['participant-1'],
-    );
+    expect(repository.updateFilter).toHaveBeenCalledWith('filter-1', 'Adults', [
+      'participant-1',
+    ]);
 
     repository.findByUuid.mockResolvedValue(null);
     await expect(

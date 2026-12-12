@@ -32,7 +32,7 @@ export class ActivityService {
     private mailService: MailService,
     private readonly registrationLinkService: RegistrationLinkService,
     private readonly configService: ConfigService,
-  ) { }
+  ) {}
 
   async listActiveActivities() {
     return this.activityRepository.listActivActivities();
@@ -50,7 +50,7 @@ export class ActivityService {
       await this.activityParticipantRepository.findByActivityId(activityId);
 
     return (
-      participants?.map(({ participand, registerd }) => {
+      participants?.map(({ participand, registerd, comment }) => {
         const { person, ...participant } = participand;
         return {
           ...participant,
@@ -58,6 +58,7 @@ export class ActivityService {
           lastName: person.lastName,
           email: person.email,
           registered: registerd,
+          comment,
         };
       }) ?? []
     );
@@ -97,10 +98,10 @@ export class ActivityService {
 
     const participants = activity.participantIds
       ? await Promise.all(
-        activity.participantIds.map((participantId) =>
-          this.participantRepository.findByUuid(participantId),
-        ),
-      )
+          activity.participantIds.map((participantId) =>
+            this.participantRepository.findByUuid(participantId),
+          ),
+        )
       : await this.participantRepository.findByLevelId(activity.LevelId!);
 
     const missingParticipantIndex = participants.findIndex(
@@ -126,10 +127,10 @@ export class ActivityService {
       },
       ...(activity.LevelId
         ? {
-          level: {
-            connect: { id: activity.LevelId },
-          },
-        }
+            level: {
+              connect: { id: activity.LevelId },
+            },
+          }
         : {}),
     });
 

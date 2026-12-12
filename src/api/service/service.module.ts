@@ -42,4 +42,4 @@ const services = [
   providers: services,
   exports: [...services, JwtModule],
 })
-export class ServiceModule { }
+export class ServiceModule {}

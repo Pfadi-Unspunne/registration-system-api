@@ -19,7 +19,7 @@ import { AdminGuard } from '../guard/admin.guard';
 @Controller('level')
 @UseGuards(AuthGuard)
 export class LevelController {
-  constructor(private readonly levelService: LevelService) { }
+  constructor(private readonly levelService: LevelService) {}
 
   @Get()
   async listLevels(): Promise<LevelResponse[]> {

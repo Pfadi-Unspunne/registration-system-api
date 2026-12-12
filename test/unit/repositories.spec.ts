@@ -50,7 +50,12 @@ describe('repositories', () => {
       'participant-1',
     );
     await repository.create('activity-1', 'participant-1');
-    await repository.updateRegistration('activity-1', 'participant-1', true);
+    await repository.updateRegistration(
+      'activity-1',
+      'participant-1',
+      true,
+      'Komme später',
+    );
 
     expect(activityParticipant.findMany).toHaveBeenCalledTimes(2);
     expect(activityParticipant.findUnique).toHaveBeenCalled();
@@ -58,7 +63,9 @@ describe('repositories', () => {
       data: { activityId: 'activity-1', participandId: 'participant-1' },
     });
     expect(activityParticipant.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { registerd: true } }),
+      expect.objectContaining({
+        data: { registerd: true, comment: 'Komme später' },
+      }),
     );
   });
 
@@ -76,7 +83,9 @@ describe('repositories', () => {
       where: { id: 'filter-1' },
     });
     expect(filter.create).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ name: 'Adults' }) }),
+      expect.objectContaining({
+        data: expect.objectContaining({ name: 'Adults' }),
+      }),
     );
     expect(filter.update).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: 'filter-1' } }),
@@ -151,7 +160,9 @@ describe('repositories', () => {
     await repository.listParents();
     await repository.findByUuid('parent-1');
     await repository.findByParticipantIds(['participant-1']);
-    await repository.insertParent({ person: { create: { name: 'Parent' } } } as never);
+    await repository.insertParent({
+      person: { create: { name: 'Parent' } },
+    } as never);
 
     expect(parent.findMany).toHaveBeenCalledTimes(2);
     expect(parent.findUnique).toHaveBeenCalledWith(

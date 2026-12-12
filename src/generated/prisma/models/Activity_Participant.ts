@@ -31,6 +31,7 @@ export type Activity_ParticipantMinAggregateOutputType = {
   participandId: string | null
   activityId: string | null
   registerd: boolean | null
+  comment: string | null
 }
 
 export type Activity_ParticipantMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type Activity_ParticipantMaxAggregateOutputType = {
   participandId: string | null
   activityId: string | null
   registerd: boolean | null
+  comment: string | null
 }
 
 export type Activity_ParticipantCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type Activity_ParticipantCountAggregateOutputType = {
   participandId: number
   activityId: number
   registerd: number
+  comment: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type Activity_ParticipantMinAggregateInputType = {
   participandId?: true
   activityId?: true
   registerd?: true
+  comment?: true
 }
 
 export type Activity_ParticipantMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type Activity_ParticipantMaxAggregateInputType = {
   participandId?: true
   activityId?: true
   registerd?: true
+  comment?: true
 }
 
 export type Activity_ParticipantCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type Activity_ParticipantCountAggregateInputType = {
   participandId?: true
   activityId?: true
   registerd?: true
+  comment?: true
   _all?: true
 }
 
@@ -160,6 +166,7 @@ export type Activity_ParticipantGroupByOutputType = {
   participandId: string
   activityId: string
   registerd: boolean | null
+  comment: string | null
   _count: Activity_ParticipantCountAggregateOutputType | null
   _min: Activity_ParticipantMinAggregateOutputType | null
   _max: Activity_ParticipantMaxAggregateOutputType | null
@@ -190,6 +197,7 @@ export type Activity_ParticipantWhereInput = {
   participandId?: Prisma.StringFilter<"Activity_Participant"> | string
   activityId?: Prisma.StringFilter<"Activity_Participant"> | string
   registerd?: Prisma.BoolNullableFilter<"Activity_Participant"> | boolean | null
+  comment?: Prisma.StringNullableFilter<"Activity_Participant"> | string | null
   participand?: Prisma.XOR<Prisma.ParticipantScalarRelationFilter, Prisma.ParticipantWhereInput>
   activity?: Prisma.XOR<Prisma.ActivityScalarRelationFilter, Prisma.ActivityWhereInput>
 }
@@ -201,6 +209,7 @@ export type Activity_ParticipantOrderByWithRelationInput = {
   participandId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
   registerd?: Prisma.SortOrderInput | Prisma.SortOrder
+  comment?: Prisma.SortOrderInput | Prisma.SortOrder
   participand?: Prisma.ParticipantOrderByWithRelationInput
   activity?: Prisma.ActivityOrderByWithRelationInput
   _relevance?: Prisma.Activity_ParticipantOrderByRelevanceInput
@@ -217,6 +226,7 @@ export type Activity_ParticipantWhereUniqueInput = Prisma.AtLeast<{
   participandId?: Prisma.StringFilter<"Activity_Participant"> | string
   activityId?: Prisma.StringFilter<"Activity_Participant"> | string
   registerd?: Prisma.BoolNullableFilter<"Activity_Participant"> | boolean | null
+  comment?: Prisma.StringNullableFilter<"Activity_Participant"> | string | null
   participand?: Prisma.XOR<Prisma.ParticipantScalarRelationFilter, Prisma.ParticipantWhereInput>
   activity?: Prisma.XOR<Prisma.ActivityScalarRelationFilter, Prisma.ActivityWhereInput>
 }, "id" | "activityId_participandId">
@@ -228,6 +238,7 @@ export type Activity_ParticipantOrderByWithAggregationInput = {
   participandId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
   registerd?: Prisma.SortOrderInput | Prisma.SortOrder
+  comment?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.Activity_ParticipantCountOrderByAggregateInput
   _max?: Prisma.Activity_ParticipantMaxOrderByAggregateInput
   _min?: Prisma.Activity_ParticipantMinOrderByAggregateInput
@@ -243,6 +254,7 @@ export type Activity_ParticipantScalarWhereWithAggregatesInput = {
   participandId?: Prisma.StringWithAggregatesFilter<"Activity_Participant"> | string
   activityId?: Prisma.StringWithAggregatesFilter<"Activity_Participant"> | string
   registerd?: Prisma.BoolNullableWithAggregatesFilter<"Activity_Participant"> | boolean | null
+  comment?: Prisma.StringNullableWithAggregatesFilter<"Activity_Participant"> | string | null
 }
 
 export type Activity_ParticipantCreateInput = {
@@ -250,6 +262,7 @@ export type Activity_ParticipantCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registerd?: boolean | null
+  comment?: string | null
   participand: Prisma.ParticipantCreateNestedOneWithoutActivityParticipantsInput
   activity: Prisma.ActivityCreateNestedOneWithoutActivityParticipantsInput
 }
@@ -261,6 +274,7 @@ export type Activity_ParticipantUncheckedCreateInput = {
   participandId: string
   activityId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantUpdateInput = {
@@ -268,6 +282,7 @@ export type Activity_ParticipantUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   participand?: Prisma.ParticipantUpdateOneRequiredWithoutActivityParticipantsNestedInput
   activity?: Prisma.ActivityUpdateOneRequiredWithoutActivityParticipantsNestedInput
 }
@@ -279,6 +294,7 @@ export type Activity_ParticipantUncheckedUpdateInput = {
   participandId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantCreateManyInput = {
@@ -288,6 +304,7 @@ export type Activity_ParticipantCreateManyInput = {
   participandId: string
   activityId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantUpdateManyMutationInput = {
@@ -295,6 +312,7 @@ export type Activity_ParticipantUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantUncheckedUpdateManyInput = {
@@ -304,6 +322,7 @@ export type Activity_ParticipantUncheckedUpdateManyInput = {
   participandId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantListRelationFilter = {
@@ -334,6 +353,7 @@ export type Activity_ParticipantCountOrderByAggregateInput = {
   participandId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
   registerd?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
 }
 
 export type Activity_ParticipantMaxOrderByAggregateInput = {
@@ -343,6 +363,7 @@ export type Activity_ParticipantMaxOrderByAggregateInput = {
   participandId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
   registerd?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
 }
 
 export type Activity_ParticipantMinOrderByAggregateInput = {
@@ -352,6 +373,7 @@ export type Activity_ParticipantMinOrderByAggregateInput = {
   participandId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
   registerd?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
 }
 
 export type Activity_ParticipantCreateNestedManyWithoutParticipandInput = {
@@ -447,6 +469,7 @@ export type Activity_ParticipantCreateWithoutParticipandInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registerd?: boolean | null
+  comment?: string | null
   activity: Prisma.ActivityCreateNestedOneWithoutActivityParticipantsInput
 }
 
@@ -456,6 +479,7 @@ export type Activity_ParticipantUncheckedCreateWithoutParticipandInput = {
   updatedAt?: Date | string
   activityId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantCreateOrConnectWithoutParticipandInput = {
@@ -494,6 +518,7 @@ export type Activity_ParticipantScalarWhereInput = {
   participandId?: Prisma.StringFilter<"Activity_Participant"> | string
   activityId?: Prisma.StringFilter<"Activity_Participant"> | string
   registerd?: Prisma.BoolNullableFilter<"Activity_Participant"> | boolean | null
+  comment?: Prisma.StringNullableFilter<"Activity_Participant"> | string | null
 }
 
 export type Activity_ParticipantCreateWithoutActivityInput = {
@@ -501,6 +526,7 @@ export type Activity_ParticipantCreateWithoutActivityInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registerd?: boolean | null
+  comment?: string | null
   participand: Prisma.ParticipantCreateNestedOneWithoutActivityParticipantsInput
 }
 
@@ -510,6 +536,7 @@ export type Activity_ParticipantUncheckedCreateWithoutActivityInput = {
   updatedAt?: Date | string
   participandId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantCreateOrConnectWithoutActivityInput = {
@@ -544,6 +571,7 @@ export type Activity_ParticipantCreateManyParticipandInput = {
   updatedAt?: Date | string
   activityId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantUpdateWithoutParticipandInput = {
@@ -551,6 +579,7 @@ export type Activity_ParticipantUpdateWithoutParticipandInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activity?: Prisma.ActivityUpdateOneRequiredWithoutActivityParticipantsNestedInput
 }
 
@@ -560,6 +589,7 @@ export type Activity_ParticipantUncheckedUpdateWithoutParticipandInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activityId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantUncheckedUpdateManyWithoutParticipandInput = {
@@ -568,6 +598,7 @@ export type Activity_ParticipantUncheckedUpdateManyWithoutParticipandInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activityId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantCreateManyActivityInput = {
@@ -576,6 +607,7 @@ export type Activity_ParticipantCreateManyActivityInput = {
   updatedAt?: Date | string
   participandId: string
   registerd?: boolean | null
+  comment?: string | null
 }
 
 export type Activity_ParticipantUpdateWithoutActivityInput = {
@@ -583,6 +615,7 @@ export type Activity_ParticipantUpdateWithoutActivityInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   participand?: Prisma.ParticipantUpdateOneRequiredWithoutActivityParticipantsNestedInput
 }
 
@@ -592,6 +625,7 @@ export type Activity_ParticipantUncheckedUpdateWithoutActivityInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participandId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type Activity_ParticipantUncheckedUpdateManyWithoutActivityInput = {
@@ -600,6 +634,7 @@ export type Activity_ParticipantUncheckedUpdateManyWithoutActivityInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participandId?: Prisma.StringFieldUpdateOperationsInput | string
   registerd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -611,6 +646,7 @@ export type Activity_ParticipantSelect<ExtArgs extends runtime.Types.Extensions.
   participandId?: boolean
   activityId?: boolean
   registerd?: boolean
+  comment?: boolean
   participand?: boolean | Prisma.ParticipantDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.ActivityDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["activity_Participant"]>
@@ -624,9 +660,10 @@ export type Activity_ParticipantSelectScalar = {
   participandId?: boolean
   activityId?: boolean
   registerd?: boolean
+  comment?: boolean
 }
 
-export type Activity_ParticipantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "participandId" | "activityId" | "registerd", ExtArgs["result"]["activity_Participant"]>
+export type Activity_ParticipantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "participandId" | "activityId" | "registerd" | "comment", ExtArgs["result"]["activity_Participant"]>
 export type Activity_ParticipantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   participand?: boolean | Prisma.ParticipantDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.ActivityDefaultArgs<ExtArgs>
@@ -645,6 +682,7 @@ export type $Activity_ParticipantPayload<ExtArgs extends runtime.Types.Extension
     participandId: string
     activityId: string
     registerd: boolean | null
+    comment: string | null
   }, ExtArgs["result"]["activity_Participant"]>
   composites: {}
 }
@@ -1022,6 +1060,7 @@ export interface Activity_ParticipantFieldRefs {
   readonly participandId: Prisma.FieldRef<"Activity_Participant", 'String'>
   readonly activityId: Prisma.FieldRef<"Activity_Participant", 'String'>
   readonly registerd: Prisma.FieldRef<"Activity_Participant", 'Boolean'>
+  readonly comment: Prisma.FieldRef<"Activity_Participant", 'String'>
 }
     
 

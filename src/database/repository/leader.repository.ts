@@ -12,7 +12,7 @@ export type LeaderWithPersonAndUser = Prisma.LeaderGetPayload<{
 
 @Injectable()
 export class LeaderRepository {
-  constructor(private readonly databaseService: DatabaseService) { }
+  constructor(private readonly databaseService: DatabaseService) {}
 
   async list() {
     return this.databaseService.leader.findMany({

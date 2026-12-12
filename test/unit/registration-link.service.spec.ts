@@ -158,21 +158,38 @@ describe('RegistrationLinkService', () => {
       });
 
       await expect(
-        service.registerParticipand('participant-1', 'activity-1', token, false),
+        service.registerParticipand({
+          participandId: 'participant-1',
+          activityId: 'activity-1',
+          registrationToken: token,
+          register: false,
+          comment: 'Leider krank',
+        }),
       ).resolves.toEqual({ registerd: false });
       expect(
         activityParticipantRepository.findByActivityId,
       ).toHaveBeenCalledWith('activity-1', 'parent-1');
       expect(
         activityParticipantRepository.updateRegistration,
-      ).toHaveBeenCalledWith('activity-1', 'participant-1', false);
+      ).toHaveBeenCalledWith(
+        'activity-1',
+        'participant-1',
+        false,
+        'Leider krank',
+      );
     });
 
     it('rejects a token issued for another activity', async () => {
       const token = await createToken();
 
       await expect(
-        service.registerParticipand('participant-1', 'activity-2', token, true),
+        service.registerParticipand({
+          participandId: 'participant-1',
+          activityId: 'activity-2',
+          registrationToken: token,
+          register: true,
+          comment: '',
+        }),
       ).rejects.toBeInstanceOf(ForbiddenException);
       expect(
         activityParticipantRepository.updateRegistration,
@@ -186,7 +203,13 @@ describe('RegistrationLinkService', () => {
       ]);
 
       await expect(
-        service.registerParticipand('participant-2', 'activity-1', token, true),
+        service.registerParticipand({
+          participandId: 'participant-2',
+          activityId: 'activity-1',
+          registrationToken: token,
+          register: true,
+          comment: '',
+        }),
       ).rejects.toBeInstanceOf(ForbiddenException);
       expect(
         activityParticipantRepository.updateRegistration,
@@ -201,7 +224,13 @@ describe('RegistrationLinkService', () => {
       });
 
       await expect(
-        service.registerParticipand('participant-1', 'activity-1', token, true),
+        service.registerParticipand({
+          participandId: 'participant-1',
+          activityId: 'activity-1',
+          registrationToken: token,
+          register: true,
+          comment: '',
+        }),
       ).rejects.toBeInstanceOf(GoneException);
       expect(
         activityParticipantRepository.updateRegistration,
@@ -210,7 +239,13 @@ describe('RegistrationLinkService', () => {
 
     it('rejects an invalid token before touching the database', async () => {
       await expect(
-        service.registerParticipand('participant-1', 'activity-1', 'nope', true),
+        service.registerParticipand({
+          participandId: 'participant-1',
+          activityId: 'activity-1',
+          registrationToken: 'nope',
+          register: true,
+          comment: '',
+        }),
       ).rejects.toBeInstanceOf(NotFoundException);
       expect(activityRepository.findByUuid).not.toHaveBeenCalled();
     });

@@ -216,7 +216,6 @@ export type ActivityWhereInput = {
   leaderId?: Prisma.StringFilter<"Activity"> | string
   level?: Prisma.XOR<Prisma.LevelNullableScalarRelationFilter, Prisma.LevelWhereInput> | null
   leader?: Prisma.XOR<Prisma.LeaderScalarRelationFilter, Prisma.LeaderWhereInput>
-  registrationLinks?: Prisma.RegistrationLinkListRelationFilter
   activityParticipants?: Prisma.Activity_ParticipantListRelationFilter
 }
 
@@ -232,7 +231,6 @@ export type ActivityOrderByWithRelationInput = {
   leaderId?: Prisma.SortOrder
   level?: Prisma.LevelOrderByWithRelationInput
   leader?: Prisma.LeaderOrderByWithRelationInput
-  registrationLinks?: Prisma.RegistrationLinkOrderByRelationAggregateInput
   activityParticipants?: Prisma.Activity_ParticipantOrderByRelationAggregateInput
   _relevance?: Prisma.ActivityOrderByRelevanceInput
 }
@@ -252,7 +250,6 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   leaderId?: Prisma.StringFilter<"Activity"> | string
   level?: Prisma.XOR<Prisma.LevelNullableScalarRelationFilter, Prisma.LevelWhereInput> | null
   leader?: Prisma.XOR<Prisma.LeaderScalarRelationFilter, Prisma.LeaderWhereInput>
-  registrationLinks?: Prisma.RegistrationLinkListRelationFilter
   activityParticipants?: Prisma.Activity_ParticipantListRelationFilter
 }, "id">
 
@@ -296,7 +293,6 @@ export type ActivityCreateInput = {
   endDate: Date | string
   level?: Prisma.LevelCreateNestedOneWithoutActivitiesInput
   leader: Prisma.LeaderCreateNestedOneWithoutActivitiesInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantCreateNestedManyWithoutActivityInput
 }
 
@@ -310,7 +306,6 @@ export type ActivityUncheckedCreateInput = {
   endDate: Date | string
   LevelId?: string | null
   leaderId: string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -324,7 +319,6 @@ export type ActivityUpdateInput = {
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   level?: Prisma.LevelUpdateOneWithoutActivitiesNestedInput
   leader?: Prisma.LeaderUpdateOneRequiredWithoutActivitiesNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUpdateManyWithoutActivityNestedInput
 }
 
@@ -338,7 +332,6 @@ export type ActivityUncheckedUpdateInput = {
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   LevelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -374,11 +367,6 @@ export type ActivityUncheckedUpdateManyInput = {
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   LevelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type ActivityScalarRelationFilter = {
-  is?: Prisma.ActivityWhereInput
-  isNot?: Prisma.ActivityWhereInput
 }
 
 export type ActivityListRelationFilter = {
@@ -433,18 +421,9 @@ export type ActivityMinOrderByAggregateInput = {
   leaderId?: Prisma.SortOrder
 }
 
-export type ActivityCreateNestedOneWithoutRegistrationLinksInput = {
-  create?: Prisma.XOR<Prisma.ActivityCreateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedCreateWithoutRegistrationLinksInput>
-  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutRegistrationLinksInput
-  connect?: Prisma.ActivityWhereUniqueInput
-}
-
-export type ActivityUpdateOneRequiredWithoutRegistrationLinksNestedInput = {
-  create?: Prisma.XOR<Prisma.ActivityCreateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedCreateWithoutRegistrationLinksInput>
-  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutRegistrationLinksInput
-  upsert?: Prisma.ActivityUpsertWithoutRegistrationLinksInput
-  connect?: Prisma.ActivityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutRegistrationLinksInput, Prisma.ActivityUpdateWithoutRegistrationLinksInput>, Prisma.ActivityUncheckedUpdateWithoutRegistrationLinksInput>
+export type ActivityScalarRelationFilter = {
+  is?: Prisma.ActivityWhereInput
+  isNot?: Prisma.ActivityWhereInput
 }
 
 export type ActivityCreateNestedManyWithoutLeaderInput = {
@@ -545,74 +524,6 @@ export type ActivityUncheckedUpdateManyWithoutLevelNestedInput = {
   deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
 }
 
-export type ActivityCreateWithoutRegistrationLinksInput = {
-  id?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  name: string
-  description: string
-  startDate: Date | string
-  endDate: Date | string
-  level?: Prisma.LevelCreateNestedOneWithoutActivitiesInput
-  leader: Prisma.LeaderCreateNestedOneWithoutActivitiesInput
-  activityParticipants?: Prisma.Activity_ParticipantCreateNestedManyWithoutActivityInput
-}
-
-export type ActivityUncheckedCreateWithoutRegistrationLinksInput = {
-  id?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  name: string
-  description: string
-  startDate: Date | string
-  endDate: Date | string
-  LevelId?: string | null
-  leaderId: string
-  activityParticipants?: Prisma.Activity_ParticipantUncheckedCreateNestedManyWithoutActivityInput
-}
-
-export type ActivityCreateOrConnectWithoutRegistrationLinksInput = {
-  where: Prisma.ActivityWhereUniqueInput
-  create: Prisma.XOR<Prisma.ActivityCreateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedCreateWithoutRegistrationLinksInput>
-}
-
-export type ActivityUpsertWithoutRegistrationLinksInput = {
-  update: Prisma.XOR<Prisma.ActivityUpdateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedUpdateWithoutRegistrationLinksInput>
-  create: Prisma.XOR<Prisma.ActivityCreateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedCreateWithoutRegistrationLinksInput>
-  where?: Prisma.ActivityWhereInput
-}
-
-export type ActivityUpdateToOneWithWhereWithoutRegistrationLinksInput = {
-  where?: Prisma.ActivityWhereInput
-  data: Prisma.XOR<Prisma.ActivityUpdateWithoutRegistrationLinksInput, Prisma.ActivityUncheckedUpdateWithoutRegistrationLinksInput>
-}
-
-export type ActivityUpdateWithoutRegistrationLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  level?: Prisma.LevelUpdateOneWithoutActivitiesNestedInput
-  leader?: Prisma.LeaderUpdateOneRequiredWithoutActivitiesNestedInput
-  activityParticipants?: Prisma.Activity_ParticipantUpdateManyWithoutActivityNestedInput
-}
-
-export type ActivityUncheckedUpdateWithoutRegistrationLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  LevelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  leaderId?: Prisma.StringFieldUpdateOperationsInput | string
-  activityParticipants?: Prisma.Activity_ParticipantUncheckedUpdateManyWithoutActivityNestedInput
-}
-
 export type ActivityCreateWithoutLeaderInput = {
   id?: string
   createdAt?: Date | string
@@ -622,7 +533,6 @@ export type ActivityCreateWithoutLeaderInput = {
   startDate: Date | string
   endDate: Date | string
   level?: Prisma.LevelCreateNestedOneWithoutActivitiesInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantCreateNestedManyWithoutActivityInput
 }
 
@@ -635,7 +545,6 @@ export type ActivityUncheckedCreateWithoutLeaderInput = {
   startDate: Date | string
   endDate: Date | string
   LevelId?: string | null
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -690,7 +599,6 @@ export type ActivityCreateWithoutActivityParticipantsInput = {
   endDate: Date | string
   level?: Prisma.LevelCreateNestedOneWithoutActivitiesInput
   leader: Prisma.LeaderCreateNestedOneWithoutActivitiesInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUncheckedCreateWithoutActivityParticipantsInput = {
@@ -703,7 +611,6 @@ export type ActivityUncheckedCreateWithoutActivityParticipantsInput = {
   endDate: Date | string
   LevelId?: string | null
   leaderId: string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityCreateOrConnectWithoutActivityParticipantsInput = {
@@ -732,7 +639,6 @@ export type ActivityUpdateWithoutActivityParticipantsInput = {
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   level?: Prisma.LevelUpdateOneWithoutActivitiesNestedInput
   leader?: Prisma.LeaderUpdateOneRequiredWithoutActivitiesNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutActivityParticipantsInput = {
@@ -745,7 +651,6 @@ export type ActivityUncheckedUpdateWithoutActivityParticipantsInput = {
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   LevelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityCreateWithoutLevelInput = {
@@ -757,7 +662,6 @@ export type ActivityCreateWithoutLevelInput = {
   startDate: Date | string
   endDate: Date | string
   leader: Prisma.LeaderCreateNestedOneWithoutActivitiesInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantCreateNestedManyWithoutActivityInput
 }
 
@@ -770,7 +674,6 @@ export type ActivityUncheckedCreateWithoutLevelInput = {
   startDate: Date | string
   endDate: Date | string
   leaderId: string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutActivityInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -820,7 +723,6 @@ export type ActivityUpdateWithoutLeaderInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   level?: Prisma.LevelUpdateOneWithoutActivitiesNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUpdateManyWithoutActivityNestedInput
 }
 
@@ -833,7 +735,6 @@ export type ActivityUncheckedUpdateWithoutLeaderInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   LevelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -868,7 +769,6 @@ export type ActivityUpdateWithoutLevelInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leader?: Prisma.LeaderUpdateOneRequiredWithoutActivitiesNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUpdateManyWithoutActivityNestedInput
 }
 
@@ -881,7 +781,6 @@ export type ActivityUncheckedUpdateWithoutLevelInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutActivityNestedInput
   activityParticipants?: Prisma.Activity_ParticipantUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -902,12 +801,10 @@ export type ActivityUncheckedUpdateManyWithoutLevelInput = {
  */
 
 export type ActivityCountOutputType = {
-  registrationLinks: number
   activityParticipants: number
 }
 
 export type ActivityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  registrationLinks?: boolean | ActivityCountOutputTypeCountRegistrationLinksArgs
   activityParticipants?: boolean | ActivityCountOutputTypeCountActivityParticipantsArgs
 }
 
@@ -919,13 +816,6 @@ export type ActivityCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the ActivityCountOutputType
    */
   select?: Prisma.ActivityCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * ActivityCountOutputType without action
- */
-export type ActivityCountOutputTypeCountRegistrationLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RegistrationLinkWhereInput
 }
 
 /**
@@ -948,7 +838,6 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   leaderId?: boolean
   level?: boolean | Prisma.Activity$levelArgs<ExtArgs>
   leader?: boolean | Prisma.LeaderDefaultArgs<ExtArgs>
-  registrationLinks?: boolean | Prisma.Activity$registrationLinksArgs<ExtArgs>
   activityParticipants?: boolean | Prisma.Activity$activityParticipantsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
@@ -971,7 +860,6 @@ export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   level?: boolean | Prisma.Activity$levelArgs<ExtArgs>
   leader?: boolean | Prisma.LeaderDefaultArgs<ExtArgs>
-  registrationLinks?: boolean | Prisma.Activity$registrationLinksArgs<ExtArgs>
   activityParticipants?: boolean | Prisma.Activity$activityParticipantsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -981,7 +869,6 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     level: Prisma.$LevelPayload<ExtArgs> | null
     leader: Prisma.$LeaderPayload<ExtArgs>
-    registrationLinks: Prisma.$RegistrationLinkPayload<ExtArgs>[]
     activityParticipants: Prisma.$Activity_ParticipantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1336,7 +1223,6 @@ export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   level<T extends Prisma.Activity$levelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$levelArgs<ExtArgs>>): Prisma.Prisma__LevelClient<runtime.Types.Result.GetResult<Prisma.$LevelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   leader<T extends Prisma.LeaderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeaderDefaultArgs<ExtArgs>>): Prisma.Prisma__LeaderClient<runtime.Types.Result.GetResult<Prisma.$LeaderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  registrationLinks<T extends Prisma.Activity$registrationLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$registrationLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegistrationLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activityParticipants<T extends Prisma.Activity$activityParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$activityParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Activity_ParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1740,30 +1626,6 @@ export type Activity$levelArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.LevelInclude<ExtArgs> | null
   where?: Prisma.LevelWhereInput
-}
-
-/**
- * Activity.registrationLinks
- */
-export type Activity$registrationLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the RegistrationLink
-   */
-  select?: Prisma.RegistrationLinkSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the RegistrationLink
-   */
-  omit?: Prisma.RegistrationLinkOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RegistrationLinkInclude<ExtArgs> | null
-  where?: Prisma.RegistrationLinkWhereInput
-  orderBy?: Prisma.RegistrationLinkOrderByWithRelationInput | Prisma.RegistrationLinkOrderByWithRelationInput[]
-  cursor?: Prisma.RegistrationLinkWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RegistrationLinkScalarFieldEnum | Prisma.RegistrationLinkScalarFieldEnum[]
 }
 
 /**

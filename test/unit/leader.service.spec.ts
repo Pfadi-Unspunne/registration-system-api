@@ -176,7 +176,11 @@ describe('LeaderService', () => {
       leaderRepository.findByUuid.mockResolvedValue({ id: 'leader-1' });
       leaderRepository.updateLeader.mockResolvedValue({
         id: 'leader-1',
-        person: { name: 'Max', lastName: 'Mustermann', email: 'max@example.com' },
+        person: {
+          name: 'Max',
+          lastName: 'Mustermann',
+          email: 'max@example.com',
+        },
       });
 
       await service.updateLeader('leader-1', { role: Role.ADMIN });
@@ -190,7 +194,11 @@ describe('LeaderService', () => {
       leaderRepository.findByUuid.mockResolvedValue({ id: 'leader-1' });
       leaderRepository.updateLeader.mockResolvedValue({
         id: 'leader-1',
-        person: { name: 'Max', lastName: 'Mustermann', email: 'max@example.com' },
+        person: {
+          name: 'Max',
+          lastName: 'Mustermann',
+          email: 'max@example.com',
+        },
       });
 
       await service.updateLeader('leader-1', { scoutsName: 'Max Bär' });

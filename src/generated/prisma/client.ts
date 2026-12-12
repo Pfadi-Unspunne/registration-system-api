@@ -50,11 +50,6 @@ export type Person = Prisma.PersonModel
  */
 export type User = Prisma.UserModel
 /**
- * Model RegistrationLink
- * 
- */
-export type RegistrationLink = Prisma.RegistrationLinkModel
-/**
  * Model Participant
  * 
  */

@@ -9,7 +9,10 @@ import { ActivityRepository } from 'src/database/repository/activity.repository'
 import { ActivityParticipantRepository } from 'src/database/repository/activity_participant.repository';
 import { ParentRepository } from 'src/database/repository/parent.repository';
 import { RegistrationLinkResponse } from 'src/api/response/registration_link.response';
-import { RegistrationTokenPayload } from 'src/api/payload/registration_link.payload';
+import {
+  RegisterParticipandPayload,
+  RegistrationTokenPayload,
+} from 'src/api/payload/registration_link.payload';
 import { ConfigService } from 'src/config/config.service';
 
 @Injectable()
@@ -20,7 +23,7 @@ export class RegistrationLinkService {
     private readonly parentRepository: ParentRepository,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-  ) { }
+  ) {}
 
   async createRegistrationLink(
     parentId: string,
@@ -86,26 +89,27 @@ export class RegistrationLinkService {
         lastName: person.lastName,
         email: person.email,
       },
+      comment: activityParticipants[0].comment,
     };
   }
 
-  async registerParticipand(
-    participandId: string,
-    activityId: string,
-    registrationToken: string,
-    register: boolean,
-  ) {
-    const registrationLink =
-      await this.verifyRegistrationToken(registrationToken);
+  async registerParticipand(payload: RegisterParticipandPayload) {
+    const registrationLink = await this.verifyRegistrationToken(
+      payload.registrationToken,
+    );
 
-    if (registrationLink.activityId !== activityId) {
+    if (registrationLink.activityId !== payload.activityId) {
       throw new ForbiddenException('You are not allowed to do this action');
     }
 
-    const activity = await this.activityRepository.findByUuid(activityId);
+    const activity = await this.activityRepository.findByUuid(
+      payload.activityId,
+    );
 
     if (activity == null) {
-      throw new NotFoundException(`No Activity with id ${activityId} found`);
+      throw new NotFoundException(
+        `No Activity with id ${payload.activityId} found`,
+      );
     }
 
     if (activity.startDate <= new Date()) {
@@ -114,12 +118,12 @@ export class RegistrationLinkService {
 
     const parentsParticipants =
       await this.activityParticipantRepository.findByActivityId(
-        activityId,
+        payload.activityId,
         registrationLink.parentId,
       );
 
     const isParentsParticipant = parentsParticipants.some(
-      ({ participand }) => participand.id === participandId,
+      ({ participand }) => participand.id === payload.participandId,
     );
 
     if (!isParentsParticipant) {
@@ -127,9 +131,10 @@ export class RegistrationLinkService {
     }
 
     return this.activityParticipantRepository.updateRegistration(
-      activityId,
-      participandId,
-      register,
+      payload.activityId,
+      payload.participandId,
+      payload.register,
+      payload.comment,
     );
   }
 

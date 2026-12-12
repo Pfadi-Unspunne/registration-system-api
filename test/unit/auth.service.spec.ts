@@ -135,7 +135,8 @@ describe('AuthService', () => {
           realJwt.signAsync(payload, options),
       );
       jwtService.verifyAsync.mockImplementation(
-        (token: string, options?: object) => realJwt.verifyAsync(token, options),
+        (token: string, options?: object) =>
+          realJwt.verifyAsync(token, options),
       );
     });
 

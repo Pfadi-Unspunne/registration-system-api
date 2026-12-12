@@ -28,7 +28,7 @@ export class AuthService {
     private readonly leaderRepository: LeaderRepository,
     private readonly configService: ConfigService,
     private readonly mailService: MailService,
-  ) { }
+  ) {}
 
   async createUser(username: string, leaderId: string, role: Role) {
     if (await this.userRepository.findUserByUsername(username)) {

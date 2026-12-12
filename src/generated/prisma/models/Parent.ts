@@ -176,7 +176,6 @@ export type ParentWhereInput = {
   personId?: Prisma.StringFilter<"Parent"> | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   partisipantParents?: Prisma.PartisipantParentListRelationFilter
-  registrationLinks?: Prisma.RegistrationLinkListRelationFilter
 }
 
 export type ParentOrderByWithRelationInput = {
@@ -186,7 +185,6 @@ export type ParentOrderByWithRelationInput = {
   personId?: Prisma.SortOrder
   person?: Prisma.PersonOrderByWithRelationInput
   partisipantParents?: Prisma.PartisipantParentOrderByRelationAggregateInput
-  registrationLinks?: Prisma.RegistrationLinkOrderByRelationAggregateInput
   _relevance?: Prisma.ParentOrderByRelevanceInput
 }
 
@@ -200,7 +198,6 @@ export type ParentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Parent"> | Date | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   partisipantParents?: Prisma.PartisipantParentListRelationFilter
-  registrationLinks?: Prisma.RegistrationLinkListRelationFilter
 }, "id" | "personId">
 
 export type ParentOrderByWithAggregationInput = {
@@ -229,7 +226,6 @@ export type ParentCreateInput = {
   updatedAt?: Date | string
   person: Prisma.PersonCreateNestedOneWithoutParentInput
   partisipantParents?: Prisma.PartisipantParentCreateNestedManyWithoutParentInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutParentInput
 }
 
 export type ParentUncheckedCreateInput = {
@@ -238,7 +234,6 @@ export type ParentUncheckedCreateInput = {
   updatedAt?: Date | string
   personId: string
   partisipantParents?: Prisma.PartisipantParentUncheckedCreateNestedManyWithoutParentInput
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutParentInput
 }
 
 export type ParentUpdateInput = {
@@ -247,7 +242,6 @@ export type ParentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutParentNestedInput
   partisipantParents?: Prisma.PartisipantParentUpdateManyWithoutParentNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateInput = {
@@ -256,7 +250,6 @@ export type ParentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   partisipantParents?: Prisma.PartisipantParentUncheckedUpdateManyWithoutParentNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutParentNestedInput
 }
 
 export type ParentCreateManyInput = {
@@ -348,20 +341,6 @@ export type ParentUncheckedUpdateOneWithoutPersonNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutPersonInput, Prisma.ParentUpdateWithoutPersonInput>, Prisma.ParentUncheckedUpdateWithoutPersonInput>
 }
 
-export type ParentCreateNestedOneWithoutRegistrationLinksInput = {
-  create?: Prisma.XOR<Prisma.ParentCreateWithoutRegistrationLinksInput, Prisma.ParentUncheckedCreateWithoutRegistrationLinksInput>
-  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutRegistrationLinksInput
-  connect?: Prisma.ParentWhereUniqueInput
-}
-
-export type ParentUpdateOneRequiredWithoutRegistrationLinksNestedInput = {
-  create?: Prisma.XOR<Prisma.ParentCreateWithoutRegistrationLinksInput, Prisma.ParentUncheckedCreateWithoutRegistrationLinksInput>
-  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutRegistrationLinksInput
-  upsert?: Prisma.ParentUpsertWithoutRegistrationLinksInput
-  connect?: Prisma.ParentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutRegistrationLinksInput, Prisma.ParentUpdateWithoutRegistrationLinksInput>, Prisma.ParentUncheckedUpdateWithoutRegistrationLinksInput>
-}
-
 export type ParentCreateNestedOneWithoutPartisipantParentsInput = {
   create?: Prisma.XOR<Prisma.ParentCreateWithoutPartisipantParentsInput, Prisma.ParentUncheckedCreateWithoutPartisipantParentsInput>
   connectOrCreate?: Prisma.ParentCreateOrConnectWithoutPartisipantParentsInput
@@ -381,7 +360,6 @@ export type ParentCreateWithoutPersonInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   partisipantParents?: Prisma.PartisipantParentCreateNestedManyWithoutParentInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutPersonInput = {
@@ -389,7 +367,6 @@ export type ParentUncheckedCreateWithoutPersonInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   partisipantParents?: Prisma.PartisipantParentUncheckedCreateNestedManyWithoutParentInput
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutPersonInput = {
@@ -413,62 +390,12 @@ export type ParentUpdateWithoutPersonInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partisipantParents?: Prisma.PartisipantParentUpdateManyWithoutParentNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutPersonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  partisipantParents?: Prisma.PartisipantParentUncheckedUpdateManyWithoutParentNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutParentNestedInput
-}
-
-export type ParentCreateWithoutRegistrationLinksInput = {
-  id?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  person: Prisma.PersonCreateNestedOneWithoutParentInput
-  partisipantParents?: Prisma.PartisipantParentCreateNestedManyWithoutParentInput
-}
-
-export type ParentUncheckedCreateWithoutRegistrationLinksInput = {
-  id?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  personId: string
-  partisipantParents?: Prisma.PartisipantParentUncheckedCreateNestedManyWithoutParentInput
-}
-
-export type ParentCreateOrConnectWithoutRegistrationLinksInput = {
-  where: Prisma.ParentWhereUniqueInput
-  create: Prisma.XOR<Prisma.ParentCreateWithoutRegistrationLinksInput, Prisma.ParentUncheckedCreateWithoutRegistrationLinksInput>
-}
-
-export type ParentUpsertWithoutRegistrationLinksInput = {
-  update: Prisma.XOR<Prisma.ParentUpdateWithoutRegistrationLinksInput, Prisma.ParentUncheckedUpdateWithoutRegistrationLinksInput>
-  create: Prisma.XOR<Prisma.ParentCreateWithoutRegistrationLinksInput, Prisma.ParentUncheckedCreateWithoutRegistrationLinksInput>
-  where?: Prisma.ParentWhereInput
-}
-
-export type ParentUpdateToOneWithWhereWithoutRegistrationLinksInput = {
-  where?: Prisma.ParentWhereInput
-  data: Prisma.XOR<Prisma.ParentUpdateWithoutRegistrationLinksInput, Prisma.ParentUncheckedUpdateWithoutRegistrationLinksInput>
-}
-
-export type ParentUpdateWithoutRegistrationLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  person?: Prisma.PersonUpdateOneRequiredWithoutParentNestedInput
-  partisipantParents?: Prisma.PartisipantParentUpdateManyWithoutParentNestedInput
-}
-
-export type ParentUncheckedUpdateWithoutRegistrationLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  personId?: Prisma.StringFieldUpdateOperationsInput | string
   partisipantParents?: Prisma.PartisipantParentUncheckedUpdateManyWithoutParentNestedInput
 }
 
@@ -477,7 +404,6 @@ export type ParentCreateWithoutPartisipantParentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   person: Prisma.PersonCreateNestedOneWithoutParentInput
-  registrationLinks?: Prisma.RegistrationLinkCreateNestedManyWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutPartisipantParentsInput = {
@@ -485,7 +411,6 @@ export type ParentUncheckedCreateWithoutPartisipantParentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   personId: string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedCreateNestedManyWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutPartisipantParentsInput = {
@@ -509,7 +434,6 @@ export type ParentUpdateWithoutPartisipantParentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutParentNestedInput
-  registrationLinks?: Prisma.RegistrationLinkUpdateManyWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutPartisipantParentsInput = {
@@ -517,7 +441,6 @@ export type ParentUncheckedUpdateWithoutPartisipantParentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationLinks?: Prisma.RegistrationLinkUncheckedUpdateManyWithoutParentNestedInput
 }
 
 
@@ -527,12 +450,10 @@ export type ParentUncheckedUpdateWithoutPartisipantParentsInput = {
 
 export type ParentCountOutputType = {
   partisipantParents: number
-  registrationLinks: number
 }
 
 export type ParentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   partisipantParents?: boolean | ParentCountOutputTypeCountPartisipantParentsArgs
-  registrationLinks?: boolean | ParentCountOutputTypeCountRegistrationLinksArgs
 }
 
 /**
@@ -552,13 +473,6 @@ export type ParentCountOutputTypeCountPartisipantParentsArgs<ExtArgs extends run
   where?: Prisma.PartisipantParentWhereInput
 }
 
-/**
- * ParentCountOutputType without action
- */
-export type ParentCountOutputTypeCountRegistrationLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RegistrationLinkWhereInput
-}
-
 
 export type ParentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -567,7 +481,6 @@ export type ParentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   personId?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   partisipantParents?: boolean | Prisma.Parent$partisipantParentsArgs<ExtArgs>
-  registrationLinks?: boolean | Prisma.Parent$registrationLinksArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["parent"]>
 
@@ -584,7 +497,6 @@ export type ParentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type ParentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   partisipantParents?: boolean | Prisma.Parent$partisipantParentsArgs<ExtArgs>
-  registrationLinks?: boolean | Prisma.Parent$registrationLinksArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -593,7 +505,6 @@ export type $ParentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     person: Prisma.$PersonPayload<ExtArgs>
     partisipantParents: Prisma.$PartisipantParentPayload<ExtArgs>[]
-    registrationLinks: Prisma.$RegistrationLinkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -942,7 +853,6 @@ export interface Prisma__ParentClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   person<T extends Prisma.PersonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonDefaultArgs<ExtArgs>>): Prisma.Prisma__PersonClient<runtime.Types.Result.GetResult<Prisma.$PersonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   partisipantParents<T extends Prisma.Parent$partisipantParentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$partisipantParentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartisipantParentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  registrationLinks<T extends Prisma.Parent$registrationLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$registrationLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegistrationLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1345,30 +1255,6 @@ export type Parent$partisipantParentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PartisipantParentScalarFieldEnum | Prisma.PartisipantParentScalarFieldEnum[]
-}
-
-/**
- * Parent.registrationLinks
- */
-export type Parent$registrationLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the RegistrationLink
-   */
-  select?: Prisma.RegistrationLinkSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the RegistrationLink
-   */
-  omit?: Prisma.RegistrationLinkOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RegistrationLinkInclude<ExtArgs> | null
-  where?: Prisma.RegistrationLinkWhereInput
-  orderBy?: Prisma.RegistrationLinkOrderByWithRelationInput | Prisma.RegistrationLinkOrderByWithRelationInput[]
-  cursor?: Prisma.RegistrationLinkWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RegistrationLinkScalarFieldEnum | Prisma.RegistrationLinkScalarFieldEnum[]
 }
 
 /**
