@@ -77,3 +77,7 @@ $ npm run start:prod
 
 ## Mailpit
 The mailpit server is running on `localhost:8025`
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
