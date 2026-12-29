@@ -81,7 +81,7 @@ jobs:
             TAG="${{ needs.build-and-push.outputs.image_tag }}"
             ENV_FILE="/home/${{ secrets.SERVER_USER }}/app/.env"
 
-            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            docker logout ghcr.io || true
             docker pull "$IMAGE:migrate-$TAG"
             docker pull "$IMAGE:$TAG"
 
